@@ -1,0 +1,124 @@
+po_id,item_code,description,quantity,unit_price,tax_rate
+PO-2026-001,ITM-101,Microcontroller board,100,640,18
+PO-2026-001,ITM-102,Relay module 24V,200,185,18
+PO-2026-002,ITM-103,Proximity sensor,50,920,18
+PO-2026-002,ITM-104,Terminal block set,100,155,18
+PO-2026-003,ITM-105,Thermocouple probe,60,780,18
+PO-2026-003,ITM-106,Control cable 4 core,500,76,18
+PO-2026-004,ITM-107,Corrugated carton 5 ply,2000,48,5
+PO-2026-004,ITM-108,Stretch film roll,100,420,18
+PO-2026-005,ITM-109,Microcontroller board grade A,10,640,18
+PO-2026-005,ITM-110,Relay module 24V grade A,15,185,18
+PO-2026-005,ITM-111,Proximity sensor grade A,20,920,18
+PO-2026-005,ITM-112,Corrugated carton 5 ply grade A,25,48,18
+PO-2026-005,ITM-113,Pneumatic cylinder grade A,30,2350,18
+PO-2026-005,ITM-114,Control cable 4 core grade A,35,76,18
+PO-2026-005,ITM-115,Deep groove ball bearing grade A,40,310,18
+PO-2026-005,ITM-116,Safety helmet grade A,45,260,18
+PO-2026-005,ITM-117,SMPS power supply grade A,10,1480,18
+PO-2026-005,ITM-118,Hex bolt M10 box grade A,15,540,18
+PO-2026-005,ITM-119,Hydraulic oil 20L grade A,20,3900,18
+PO-2026-005,ITM-120,Stretch film roll grade A,25,420,18
+PO-2026-005,ITM-121,Microcontroller board grade B,30,640,18
+PO-2026-005,ITM-122,Relay module 24V grade B,35,185,18
+PO-2026-005,ITM-123,Proximity sensor grade B,40,920,18
+PO-2026-005,ITM-124,Corrugated carton 5 ply grade B,45,48,18
+PO-2026-005,ITM-125,Pneumatic cylinder grade B,10,2350,18
+PO-2026-005,ITM-126,Control cable 4 core grade B,15,76,18
+PO-2026-005,ITM-127,Deep groove ball bearing grade B,20,310,18
+PO-2026-005,ITM-128,Safety helmet grade B,25,260,18
+PO-2026-005,ITM-129,SMPS power supply grade B,30,1480,18
+PO-2026-005,ITM-130,Hex bolt M10 box grade B,35,540,18
+PO-2026-005,ITM-131,Hydraulic oil 20L grade B,40,3900,18
+PO-2026-005,ITM-132,Stretch film roll grade B,45,420,18
+PO-2026-005,ITM-133,Microcontroller board grade C,10,640,18
+PO-2026-005,ITM-134,Relay module 24V grade C,15,185,18
+PO-2026-005,ITM-135,Proximity sensor grade C,20,920,18
+PO-2026-005,ITM-136,Corrugated carton 5 ply grade C,25,48,18
+PO-2026-005,ITM-137,Pneumatic cylinder grade C,30,2350,18
+PO-2026-005,ITM-138,Control cable 4 core grade C,35,76,18
+PO-2026-005,ITM-139,Deep groove ball bearing grade C,40,310,18
+PO-2026-005,ITM-140,Safety helmet grade C,45,260,18
+PO-2026-005,ITM-141,SMPS power supply grade C,10,1480,18
+PO-2026-005,ITM-142,Hex bolt M10 box grade C,15,540,18
+PO-2026-005,ITM-143,Hydraulic oil 20L grade C,20,3900,18
+PO-2026-005,ITM-144,Stretch film roll grade C,25,420,18
+PO-2026-006,ITM-145,Stretch film roll,300,420,18
+PO-2026-007,ITM-146,Proximity sensor,100,5000,18
+PO-2026-008,ITM-147,Hex bolt M10 box,75,540,18
+PO-2026-009,ITM-148,Control cable 4 core,900,76,18
+PO-2026-009,ITM-149,SMPS power supply,30,1480,18
+PO-2026-010,ITM-150,Deep groove ball bearing,400,310,18
+PO-2026-011,ITM-151,Safety helmet,200,5000,18
+PO-2026-012,ITM-152,SMPS power supply,100,5000,18
+PO-2026-013,ITM-153,Hex bolt M10 box,100,540,18
+PO-2026-014,ITM-154,Hydraulic oil 20L,40,3900,18
+PO-2026-015,ITM-155,Thermocouple probe,45,780,18
+PO-2026-016,ITM-156,Corrugated carton 5 ply,4000,48,5
+PO-2026-017,ITM-157,Pneumatic cylinder,20,2350,18
+PO-2026-018,ITM-157,Pneumatic cylinder,20,2350,18
+PO-2026-019,ITM-159,Conveyor belt joint kit,10,2650,18
+PO-2026-020,ITM-160,Terminal block set,500,155,18
+PO-2026-021,ITM-161,Thermocouple probe,25,780,18
+PO-2026-022,ITM-162,Relay module 24V,120,185,18
+PO-2026-023,ITM-163,Corrugated carton 5 ply,1000,48,18
+PO-2026-023,ITM-164,Stretch film roll,50,420,18
+PO-2026-024,ITM-165,Proximity sensor,30,920,18
+PO-2026-025,ITM-166,Hex bolt M10 box,60,540,18
+PO-2026-026,ITM-167,Deep groove ball bearing,250,310,18
+PO-2026-027,ITM-168,Control cable 4 core,100,76,18
+PO-2026-027,ITM-169,Conveyor belt joint kit,50,2650,18
+PO-2026-028,ITM-170,Safety helmet,200,260,18
+PO-2026-028,ITM-171,Proximity sensor,20,920,18
+PO-2026-029,ITM-172,Deep groove ball bearing,200,310,5
+PO-2026-029,ITM-173,Hex bolt M10 box,20,540,5
+PO-2026-030,ITM-174,Conveyor belt joint kit,50,2650,5
+PO-2026-030,ITM-175,SMPS power supply,200,1480,5
+PO-2026-031,ITM-176,Corrugated carton 5 ply,20,48,18
+PO-2026-031,ITM-177,Terminal block set,200,155,5
+PO-2026-031,ITM-178,Proximity sensor,100,920,18
+PO-2026-032,ITM-179,Stretch film roll,100,420,18
+PO-2026-032,ITM-180,Safety helmet,200,260,5
+PO-2026-032,ITM-181,Hydraulic oil 20L,50,3900,5
+PO-2026-033,ITM-182,Thermocouple probe,20,780,18
+PO-2026-033,ITM-183,Pneumatic cylinder,40,2350,5
+PO-2026-034,ITM-184,Pneumatic cylinder,100,2350,5
+PO-2026-034,ITM-185,Stretch film roll,200,420,5
+PO-2026-035,ITM-186,Thermocouple probe,50,780,5
+PO-2026-035,ITM-187,Pneumatic cylinder,20,2350,5
+PO-2026-036,ITM-188,Deep groove ball bearing,100,310,18
+PO-2026-036,ITM-189,Thermocouple probe,50,780,5
+PO-2026-037,ITM-190,Thermocouple probe,100,780,18
+PO-2026-037,ITM-191,Deep groove ball bearing,20,310,18
+PO-2026-037,ITM-192,Proximity sensor,100,920,18
+PO-2026-038,ITM-193,Hex bolt M10 box,200,540,18
+PO-2026-038,ITM-194,Microcontroller board,50,640,18
+PO-2026-039,ITM-195,Hex bolt M10 box,40,540,18
+PO-2026-039,ITM-196,Terminal block set,100,155,18
+PO-2026-039,ITM-197,Safety helmet,200,260,18
+PO-2026-040,ITM-198,Conveyor belt joint kit,200,2650,18
+PO-2026-040,ITM-199,Proximity sensor,200,920,5
+PO-2026-041,ITM-200,Deep groove ball bearing,20,310,5
+PO-2026-041,ITM-201,Microcontroller board,20,640,18
+PO-2026-042,ITM-202,SMPS power supply,50,1480,18
+PO-2026-042,ITM-203,Safety helmet,100,260,18
+PO-2026-043,ITM-204,Hex bolt M10 box,40,540,18
+PO-2026-043,ITM-205,Terminal block set,100,155,18
+PO-2026-043,ITM-206,Proximity sensor,100,920,18
+PO-2026-044,ITM-207,Corrugated carton 5 ply,40,48,18
+PO-2026-044,ITM-208,Hydraulic oil 20L,200,3900,18
+PO-2026-045,ITM-209,Hydraulic oil 20L,200,3900,18
+PO-2026-045,ITM-210,Microcontroller board,200,640,18
+PO-2026-045,ITM-211,Proximity sensor,40,920,18
+PO-2026-046,ITM-212,Deep groove ball bearing,100,310,18
+PO-2026-046,ITM-213,Thermocouple probe,40,780,18
+PO-2026-046,ITM-214,Relay module 24V,40,185,18
+PO-2026-047,ITM-215,Safety helmet,50,260,5
+PO-2026-047,ITM-216,Proximity sensor,100,920,18
+PO-2026-048,ITM-217,Thermocouple probe,40,780,18
+PO-2026-048,ITM-218,Corrugated carton 5 ply,20,48,5
+PO-2026-049,ITM-219,Proximity sensor,40,920,18
+PO-2026-049,ITM-220,Microcontroller board,200,640,18
+PO-2026-049,ITM-221,Control cable 4 core,20,76,18
+PO-2026-050,ITM-222,Hex bolt M10 box,200,540,18
+PO-2026-050,ITM-223,Pneumatic cylinder,200,2350,18

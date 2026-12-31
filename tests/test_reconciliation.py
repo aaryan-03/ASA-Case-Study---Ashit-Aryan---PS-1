@@ -1,0 +1,60 @@
+import json
+import threading
+from decimal import Decimal
+
+from database import db
+from helpers import run
+from src import config, normalise, po_matcher, reconciliation
+from src.models import Invoice
+
+
+def test_split_po_third_invoice_exceeds_balance_by_50000():
+    assert run("T11")[0]["status"] == config.APPROVAL_READY
+    assert run("T12")[0]["status"] == config.APPROVAL_READY
+    record, codes = run("T13")
+    assert record["status"] == config.HOLD and "PO_BALANCE_EXCEEDED" in codes
+    position = json.loads(record["extracted_json"])["po_position"]
+    assert Decimal(position["this_invoice"]) - Decimal(position["remaining_before"]) == 50000
+
+
+def test_held_invoices_do_not_consume_po_balance():
+    run("T11"), run("T12")
+    record, _ = run("T13")
+    with db.connect() as conn:
+        used = po_matcher.consumption(conn, record["po_id"])
+    assert used["value"] == 750000 and used["count"] == 2
+
+
+def test_transposed_total_is_caught():
+    """5,52,000 read as 5,25,000 no longer adds up."""
+    invoice = Invoice(line_items=[{"quantity": 100, "unit_price": 5520, "taxable_value": 552000, "tax_rate": 18}],
+                      taxable_total=552000, igst=99360, invoice_total=625000)
+    codes = {c.code for c in reconciliation.arithmetic(invoice, None)}
+    assert "TOTAL_MISMATCH" in codes
+
+
+def test_indian_number_and_name_normalisation():
+    assert normalise.inr(1000000) == "₹10,00,000.00"
+    assert normalise.name_key("Meridian Circuits Pvt. Ltd.") == normalise.name_key("MERIDIAN CIRCUITS PRIVATE LIMITED")
+    assert normalise.financial_year("2027-03-31") == "2026-27"
+
+
+def test_money_arithmetic_is_exact():
+    lines = [{"quantity": "3", "unit_price": "0.10", "taxable_value": "0.30", "tax_rate": "18"}]
+    total = reconciliation.computed_taxable(Invoice(line_items=lines * 3))
+    assert total == Decimal("0.90") and isinstance(total, Decimal)
+
+
+def test_rounding_difference_is_tolerated():
+    invoice = Invoice(line_items=[{"quantity": 75, "unit_price": 540, "taxable_value": 40500, "tax_rate": 18}],
+                      taxable_total=40500, cgst=3645, sgst=3645, invoice_total="47790.50")
+    assert all(c.result == "pass" for c in reconciliation.arithmetic(invoice, None))
+
+
+def test_concurrent_invoices_cannot_consume_the_same_balance():
+    results = []
+    threads = [threading.Thread(target=lambda c=c: results.append(run(c)[0]["status"]))
+               for c in ("T11", "T12", "T13")]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    assert sorted(results) == sorted([config.APPROVAL_READY, config.APPROVAL_READY, config.HOLD])

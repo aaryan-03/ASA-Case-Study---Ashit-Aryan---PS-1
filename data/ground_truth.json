@@ -1,0 +1,1003 @@
+[
+ {
+  "id": "T01",
+  "title": "Clean invoice intra state",
+  "template": "A",
+  "file": "T01_clean_invoice_intra_state.pdf",
+  "scanned": false,
+  "expected_status": "APPROVAL_READY",
+  "expected_codes": [],
+  "expected_po": "PO-2026-001",
+  "fields": {
+   "vendor_name": "Meridian Circuits Pvt. Ltd.",
+   "vendor_gstin": "27AABAA4100A1Z1",
+   "invoice_number": "MC/2611/041",
+   "invoice_date": "2026-11-18",
+   "po_number": "PO-2026-001",
+   "invoice_total": 119180.0,
+   "line_items": [
+    {
+     "item_code": "ITM-101",
+     "quantity": 100,
+     "unit_price": 640
+    },
+    {
+     "item_code": "ITM-102",
+     "quantity": 200,
+     "unit_price": 185
+    }
+   ]
+  }
+ },
+ {
+  "id": "T02",
+  "title": "Clean invoice inter state IGST",
+  "template": "A",
+  "file": "T02_clean_invoice_inter_state_igst.pdf",
+  "scanned": false,
+  "expected_status": "APPROVAL_READY",
+  "expected_codes": [],
+  "expected_po": "PO-2026-002",
+  "fields": {
+   "vendor_name": "Shakti Electronics Pvt. Ltd.",
+   "vendor_gstin": "29AABBB4107B1Z4",
+   "invoice_number": "SE-1187",
+   "invoice_date": "2026-11-19",
+   "po_number": "PO-2026-002",
+   "invoice_total": 72570.0,
+   "line_items": [
+    {
+     "item_code": "ITM-103",
+     "quantity": 50,
+     "unit_price": 920
+    },
+    {
+     "item_code": "ITM-104",
+     "quantity": 100,
+     "unit_price": 155
+    }
+   ]
+  }
+ },
+ {
+  "id": "T03",
+  "title": "Different layout and labels",
+  "template": "F",
+  "file": "T03_different_layout_and_labels.pdf",
+  "scanned": false,
+  "expected_status": "APPROVAL_READY",
+  "expected_codes": [],
+  "expected_po": "PO-2026-003",
+  "fields": {
+   "vendor_name": "Trinetra Automation Pvt. Ltd.",
+   "vendor_gstin": "24AABDD4121D1Z1",
+   "invoice_number": "TA/26-27/308",
+   "invoice_date": "2026-11-20",
+   "po_number": "PO-2026-003",
+   "invoice_total": 100064.0,
+   "line_items": [
+    {
+     "item_code": "ITM-105",
+     "quantity": 60,
+     "unit_price": 780
+    },
+    {
+     "item_code": "ITM-106",
+     "quantity": 500,
+     "unit_price": 76
+    }
+   ]
+  }
+ },
+ {
+  "id": "T04",
+  "title": "Scanned invoice",
+  "template": "B",
+  "file": "T04_scanned_invoice.pdf",
+  "scanned": true,
+  "expected_status": "APPROVAL_READY",
+  "expected_codes": [],
+  "expected_po": "PO-2026-004",
+  "fields": {
+   "vendor_name": "Blue Harbour Packaging Ltd.",
+   "vendor_gstin": "27AABEE4128E1Z4",
+   "invoice_number": "BHP/7741",
+   "invoice_date": "2026-11-21",
+   "po_number": "PO-2026-004",
+   "invoice_total": 150360.0,
+   "line_items": [
+    {
+     "item_code": "ITM-107",
+     "quantity": 2000,
+     "unit_price": 48
+    },
+    {
+     "item_code": "ITM-108",
+     "quantity": 100,
+     "unit_price": 420
+    }
+   ]
+  }
+ },
+ {
+  "id": "T05",
+  "title": "Multi page invoice",
+  "template": "C",
+  "file": "T05_multi_page_invoice.pdf",
+  "scanned": false,
+  "expected_status": "APPROVAL_READY",
+  "expected_codes": [],
+  "expected_po": "PO-2026-005",
+  "fields": {
+   "vendor_name": "Kaveri Industrial Tools Pvt. Ltd.",
+   "vendor_gstin": "33AABFF4135F1Z7",
+   "invoice_number": "KIT-55021",
+   "invoice_date": "2026-11-23",
+   "po_number": "PO-2026-005",
+   "invoice_total": 961753.1,
+   "line_items": [
+    {
+     "item_code": "ITM-109",
+     "quantity": 10,
+     "unit_price": 640
+    },
+    {
+     "item_code": "ITM-110",
+     "quantity": 15,
+     "unit_price": 185
+    },
+    {
+     "item_code": "ITM-111",
+     "quantity": 20,
+     "unit_price": 920
+    },
+    {
+     "item_code": "ITM-112",
+     "quantity": 25,
+     "unit_price": 48
+    },
+    {
+     "item_code": "ITM-113",
+     "quantity": 30,
+     "unit_price": 2350
+    },
+    {
+     "item_code": "ITM-114",
+     "quantity": 35,
+     "unit_price": 76
+    },
+    {
+     "item_code": "ITM-115",
+     "quantity": 40,
+     "unit_price": 310
+    },
+    {
+     "item_code": "ITM-116",
+     "quantity": 45,
+     "unit_price": 260
+    },
+    {
+     "item_code": "ITM-117",
+     "quantity": 10,
+     "unit_price": 1480
+    },
+    {
+     "item_code": "ITM-118",
+     "quantity": 15,
+     "unit_price": 540
+    },
+    {
+     "item_code": "ITM-119",
+     "quantity": 20,
+     "unit_price": 3900
+    },
+    {
+     "item_code": "ITM-120",
+     "quantity": 25,
+     "unit_price": 420
+    },
+    {
+     "item_code": "ITM-121",
+     "quantity": 30,
+     "unit_price": 640
+    },
+    {
+     "item_code": "ITM-122",
+     "quantity": 35,
+     "unit_price": 185
+    },
+    {
+     "item_code": "ITM-123",
+     "quantity": 40,
+     "unit_price": 920
+    },
+    {
+     "item_code": "ITM-124",
+     "quantity": 45,
+     "unit_price": 48
+    },
+    {
+     "item_code": "ITM-125",
+     "quantity": 10,
+     "unit_price": 2350
+    },
+    {
+     "item_code": "ITM-126",
+     "quantity": 15,
+     "unit_price": 76
+    },
+    {
+     "item_code": "ITM-127",
+     "quantity": 20,
+     "unit_price": 310
+    },
+    {
+     "item_code": "ITM-128",
+     "quantity": 25,
+     "unit_price": 260
+    },
+    {
+     "item_code": "ITM-129",
+     "quantity": 30,
+     "unit_price": 1480
+    },
+    {
+     "item_code": "ITM-130",
+     "quantity": 35,
+     "unit_price": 540
+    },
+    {
+     "item_code": "ITM-131",
+     "quantity": 40,
+     "unit_price": 3900
+    },
+    {
+     "item_code": "ITM-132",
+     "quantity": 45,
+     "unit_price": 420
+    },
+    {
+     "item_code": "ITM-133",
+     "quantity": 10,
+     "unit_price": 640
+    },
+    {
+     "item_code": "ITM-134",
+     "quantity": 15,
+     "unit_price": 185
+    },
+    {
+     "item_code": "ITM-135",
+     "quantity": 20,
+     "unit_price": 920
+    },
+    {
+     "item_code": "ITM-136",
+     "quantity": 25,
+     "unit_price": 48
+    },
+    {
+     "item_code": "ITM-137",
+     "quantity": 30,
+     "unit_price": 2350
+    },
+    {
+     "item_code": "ITM-138",
+     "quantity": 35,
+     "unit_price": 76
+    },
+    {
+     "item_code": "ITM-139",
+     "quantity": 40,
+     "unit_price": 310
+    },
+    {
+     "item_code": "ITM-140",
+     "quantity": 45,
+     "unit_price": 260
+    },
+    {
+     "item_code": "ITM-141",
+     "quantity": 10,
+     "unit_price": 1480
+    },
+    {
+     "item_code": "ITM-142",
+     "quantity": 15,
+     "unit_price": 540
+    },
+    {
+     "item_code": "ITM-143",
+     "quantity": 20,
+     "unit_price": 3900
+    },
+    {
+     "item_code": "ITM-144",
+     "quantity": 25,
+     "unit_price": 420
+    }
+   ]
+  }
+ },
+ {
+  "id": "T06",
+  "title": "Discount and freight",
+  "template": "A",
+  "file": "T06_discount_and_freight.pdf",
+  "scanned": false,
+  "expected_status": "APPROVAL_READY",
+  "expected_codes": [],
+  "expected_po": "PO-2026-006",
+  "fields": {
+   "vendor_name": "Saffron Polymers Pvt. Ltd.",
+   "vendor_gstin": "07AABHH4149H1Z4",
+   "invoice_number": "SP/0932",
+   "invoice_date": "2026-11-24",
+   "po_number": "PO-2026-006",
+   "invoice_total": 147820.0,
+   "line_items": [
+    {
+     "item_code": "ITM-145",
+     "quantity": 300,
+     "unit_price": 420
+    }
+   ]
+  }
+ },
+ {
+  "id": "T07",
+  "title": "Price within tolerance",
+  "template": "A",
+  "file": "T07_price_within_tolerance.pdf",
+  "scanned": false,
+  "expected_status": "APPROVAL_READY",
+  "expected_codes": [],
+  "expected_po": "PO-2026-007",
+  "fields": {
+   "vendor_name": "Deccan Sensors Pvt. Ltd.",
+   "vendor_gstin": "27AABJJ4156J1Z7",
+   "invoice_number": "DS-4410",
+   "invoice_date": "2026-11-25",
+   "po_number": "PO-2026-007",
+   "invoice_total": 593540.0,
+   "line_items": [
+    {
+     "item_code": "ITM-146",
+     "quantity": 100,
+     "unit_price": 5030
+    }
+   ]
+  }
+ },
+ {
+  "id": "T08",
+  "title": "Invoice date missing",
+  "template": "E",
+  "file": "T08_invoice_date_missing.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "MISSING_INVOICE_DATE"
+  ],
+  "expected_po": "PO-2026-008",
+  "fields": {
+   "vendor_name": "Vindhya Metal Works Ltd.",
+   "vendor_gstin": "29AABKK4163K1Z1",
+   "invoice_number": "VMW/2210",
+   "invoice_date": null,
+   "po_number": "PO-2026-008",
+   "invoice_total": 47790.0,
+   "line_items": [
+    {
+     "item_code": "ITM-147",
+     "quantity": 75,
+     "unit_price": 540
+    }
+   ]
+  }
+ },
+ {
+  "id": "T09",
+  "title": "No PO reference one match",
+  "template": "E",
+  "file": "T09_no_po_reference_one_match.pdf",
+  "scanned": false,
+  "expected_status": "APPROVAL_READY",
+  "expected_codes": [],
+  "expected_po": "PO-2026-009",
+  "fields": {
+   "vendor_name": "Lotus Cable Systems Pvt. Ltd.",
+   "vendor_gstin": "27AABLL4170L1Z4",
+   "invoice_number": "LCS/811",
+   "invoice_date": "2026-11-27",
+   "po_number": null,
+   "invoice_total": 133104.0,
+   "line_items": [
+    {
+     "item_code": "ITM-148",
+     "quantity": 900,
+     "unit_price": 76
+    },
+    {
+     "item_code": "ITM-149",
+     "quantity": 30,
+     "unit_price": 1480
+    }
+   ]
+  }
+ },
+ {
+  "id": "T10",
+  "title": "Second part billing on a PO",
+  "template": "F",
+  "file": "T10_second_part_billing_on_a_po.pdf",
+  "scanned": false,
+  "expected_status": "APPROVAL_READY",
+  "expected_codes": [],
+  "expected_po": "PO-2026-010",
+  "fields": {
+   "vendor_name": "Pinnacle Bearings Pvt. Ltd.",
+   "vendor_gstin": "24AABMM4177M1Z7",
+   "invoice_number": "PB-0944",
+   "invoice_date": "2026-11-28",
+   "po_number": "PO-2026-010",
+   "invoice_total": 36580.0,
+   "line_items": [
+    {
+     "item_code": "ITM-150",
+     "quantity": 100,
+     "unit_price": 310
+    }
+   ]
+  }
+ },
+ {
+  "id": "T11",
+  "title": "Split PO invoice 1 of 3",
+  "template": "A",
+  "file": "T11_split_po_invoice_1_of_3.pdf",
+  "scanned": false,
+  "expected_status": "APPROVAL_READY",
+  "expected_codes": [],
+  "expected_po": "PO-2026-011",
+  "fields": {
+   "vendor_name": "Aravalli Safety Gear LLP",
+   "vendor_gstin": "27AABNN4184N1Z1",
+   "invoice_number": "ASG-101",
+   "invoice_date": "2026-12-01",
+   "po_number": "PO-2026-011",
+   "invoice_total": 472000.0,
+   "line_items": [
+    {
+     "item_code": "ITM-151",
+     "quantity": 80,
+     "unit_price": 5000
+    }
+   ]
+  }
+ },
+ {
+  "id": "T12",
+  "title": "Split PO invoice 2 of 3",
+  "template": "A",
+  "file": "T12_split_po_invoice_2_of_3.pdf",
+  "scanned": false,
+  "expected_status": "APPROVAL_READY",
+  "expected_codes": [],
+  "expected_po": "PO-2026-011",
+  "fields": {
+   "vendor_name": "Aravalli Safety Gear LLP",
+   "vendor_gstin": "27AABNN4184N1Z1",
+   "invoice_number": "ASG-109",
+   "invoice_date": "2026-12-09",
+   "po_number": "PO-2026-011",
+   "invoice_total": 413000.0,
+   "line_items": [
+    {
+     "item_code": "ITM-151",
+     "quantity": 70,
+     "unit_price": 5000
+    }
+   ]
+  }
+ },
+ {
+  "id": "T13",
+  "title": "Split PO invoice 3 exceeds balance",
+  "template": "A",
+  "file": "T13_split_po_invoice_3_exceeds_balance.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "PO_BALANCE_EXCEEDED",
+   "QUANTITY_VARIANCE"
+  ],
+  "expected_po": "PO-2026-011",
+  "fields": {
+   "vendor_name": "Aravalli Safety Gear LLP",
+   "vendor_gstin": "27AABNN4184N1Z1",
+   "invoice_number": "ASG-117",
+   "invoice_date": "2026-12-17",
+   "po_number": "PO-2026-011",
+   "invoice_total": 354000.0,
+   "line_items": [
+    {
+     "item_code": "ITM-151",
+     "quantity": 60,
+     "unit_price": 5000
+    }
+   ]
+  }
+ },
+ {
+  "id": "T14",
+  "title": "Price over tolerance",
+  "template": "A",
+  "file": "T14_price_over_tolerance.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "PO_BALANCE_EXCEEDED",
+   "PRICE_VARIANCE"
+  ],
+  "expected_po": "PO-2026-012",
+  "fields": {
+   "vendor_name": "Nimbus Power Controls Pvt. Ltd.",
+   "vendor_gstin": "33AABPP4191P1Z4",
+   "invoice_number": "NPC/3302",
+   "invoice_date": "2026-12-02",
+   "po_number": "PO-2026-012",
+   "invoice_total": 619500.0,
+   "line_items": [
+    {
+     "item_code": "ITM-152",
+     "quantity": 100,
+     "unit_price": 5250
+    }
+   ]
+  }
+ },
+ {
+  "id": "T15",
+  "title": "Quantity over order",
+  "template": "A",
+  "file": "T15_quantity_over_order.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "PO_BALANCE_EXCEEDED",
+   "QUANTITY_VARIANCE"
+  ],
+  "expected_po": "PO-2026-013",
+  "fields": {
+   "vendor_name": "Coromandel Fasteners Ltd.",
+   "vendor_gstin": "27AABQQ4198Q1Z7",
+   "invoice_number": "CF-7781",
+   "invoice_date": "2026-12-03",
+   "po_number": "PO-2026-013",
+   "invoice_total": 70092.0,
+   "line_items": [
+    {
+     "item_code": "ITM-153",
+     "quantity": 110,
+     "unit_price": 540
+    }
+   ]
+  }
+ },
+ {
+  "id": "T16",
+  "title": "GST calculated wrongly",
+  "template": "A",
+  "file": "T16_gst_calculated_wrongly.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "TAX_MISMATCH"
+  ],
+  "expected_po": "PO-2026-014",
+  "fields": {
+   "vendor_name": "Sahyadri Lubricants Pvt. Ltd.",
+   "vendor_gstin": "07AABRR4205R1Z1",
+   "invoice_number": "SL/5520",
+   "invoice_date": "2026-12-04",
+   "po_number": "PO-2026-014",
+   "invoice_total": 185480.0,
+   "line_items": [
+    {
+     "item_code": "ITM-154",
+     "quantity": 40,
+     "unit_price": 3900
+    }
+   ]
+  }
+ },
+ {
+  "id": "T17",
+  "title": "Wrong GST type",
+  "template": "A",
+  "file": "T17_wrong_gst_type.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "WRONG_TAX_TYPE"
+  ],
+  "expected_po": "PO-2026-015",
+  "fields": {
+   "vendor_name": "Zenith Calibration Labs Pvt. Ltd.",
+   "vendor_gstin": "27AABSS4212S1Z4",
+   "invoice_number": "ZCL-2290",
+   "invoice_date": "2026-12-05",
+   "po_number": "PO-2026-015",
+   "invoice_total": 41418.0,
+   "line_items": [
+    {
+     "item_code": "ITM-155",
+     "quantity": 45,
+     "unit_price": 780
+    }
+   ]
+  }
+ },
+ {
+  "id": "T18",
+  "title": "Same file submitted again",
+  "template": "A",
+  "file": "T18_same_file_submitted_again.pdf",
+  "scanned": false,
+  "expected_status": "REJECTED",
+  "expected_codes": [
+   "DUPLICATE_FILE"
+  ],
+  "expected_po": "PO-2026-001",
+  "fields": {
+   "vendor_name": "Meridian Circuits Pvt. Ltd.",
+   "vendor_gstin": "27AABAA4100A1Z1",
+   "invoice_number": "MC/2611/041",
+   "invoice_date": "2026-11-18",
+   "po_number": "PO-2026-001",
+   "invoice_total": 119180.0,
+   "line_items": [
+    {
+     "item_code": "ITM-101",
+     "quantity": 100,
+     "unit_price": 640
+    },
+    {
+     "item_code": "ITM-102",
+     "quantity": 200,
+     "unit_price": 185
+    }
+   ]
+  }
+ },
+ {
+  "id": "T19",
+  "title": "Same invoice rescanned",
+  "template": "B",
+  "file": "T19_same_invoice_rescanned.pdf",
+  "scanned": true,
+  "expected_status": "REJECTED",
+  "expected_codes": [
+   "DUPLICATE_INVOICE"
+  ],
+  "expected_po": "PO-2026-002",
+  "fields": {
+   "vendor_name": "Shakti Electronics Pvt. Ltd.",
+   "vendor_gstin": "29AABBB4107B1Z4",
+   "invoice_number": "SE-1187",
+   "invoice_date": "2026-11-19",
+   "po_number": "PO-2026-002",
+   "invoice_total": 72570.0,
+   "line_items": [
+    {
+     "item_code": "ITM-103",
+     "quantity": 50,
+     "unit_price": 920
+    },
+    {
+     "item_code": "ITM-104",
+     "quantity": 100,
+     "unit_price": 155
+    }
+   ]
+  }
+ },
+ {
+  "id": "T20",
+  "title": "Look alike invoice number",
+  "template": "A",
+  "file": "T20_look_alike_invoice_number.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "POTENTIAL_DUPLICATE"
+  ],
+  "expected_po": "PO-2026-016",
+  "fields": {
+   "vendor_name": "Indus Carton Company Pvt. Ltd.",
+   "vendor_gstin": "29AABTT4219T1Z7",
+   "invoice_number": "ICC/410",
+   "invoice_date": "2026-12-06",
+   "po_number": "PO-2026-016",
+   "invoice_total": 100800.0,
+   "line_items": [
+    {
+     "item_code": "ITM-156",
+     "quantity": 2000,
+     "unit_price": 48
+    }
+   ]
+  }
+ },
+ {
+  "id": "T21",
+  "title": "No PO reference two matches",
+  "template": "E",
+  "file": "T21_no_po_reference_two_matches.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "AMBIGUOUS_PO"
+  ],
+  "expected_po": null,
+  "fields": {
+   "vendor_name": "Gomti Pneumatics Pvt. Ltd.",
+   "vendor_gstin": "27AABUU4226U1Z1",
+   "invoice_number": "GP/1204",
+   "invoice_date": "2026-12-07",
+   "po_number": null,
+   "invoice_total": 55460.0,
+   "line_items": [
+    {
+     "item_code": "ITM-157",
+     "quantity": 20,
+     "unit_price": 2350
+    }
+   ]
+  }
+ },
+ {
+  "id": "T22",
+  "title": "Inactive vendor",
+  "template": "A",
+  "file": "T22_inactive_vendor.pdf",
+  "scanned": false,
+  "expected_status": "REJECTED",
+  "expected_codes": [
+   "INACTIVE_VENDOR"
+  ],
+  "expected_po": "PO-2026-019",
+  "fields": {
+   "vendor_name": "Orion Maintenance Services LLP",
+   "vendor_gstin": "27AABGG4142G1Z1",
+   "invoice_number": "OMS-663",
+   "invoice_date": "2026-12-08",
+   "po_number": "PO-2026-019",
+   "invoice_total": 31270.0,
+   "line_items": [
+    {
+     "item_code": "ITM-159",
+     "quantity": 10,
+     "unit_price": 2650
+    }
+   ]
+  }
+ },
+ {
+  "id": "T23",
+  "title": "Vendor not in master",
+  "template": "A",
+  "file": "T23_vendor_not_in_master.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "UNKNOWN_VENDOR"
+  ],
+  "expected_po": null,
+  "fields": {
+   "vendor_name": "Nova Circuit Labs",
+   "vendor_gstin": "27AAKCN9090K1Z5",
+   "invoice_number": "NCL-0007",
+   "invoice_date": "2026-12-10",
+   "po_number": null,
+   "invoice_total": 22420.0,
+   "line_items": [
+    {
+     "item_code": "NCL-900",
+     "quantity": 100,
+     "unit_price": 190
+    }
+   ]
+  }
+ },
+ {
+  "id": "T24",
+  "title": "GSTIN does not match",
+  "template": "A",
+  "file": "T24_gstin_does_not_match.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "GSTIN_MISMATCH"
+  ],
+  "expected_po": "PO-2026-020",
+  "fields": {
+   "vendor_name": "Palar Electro Components Pvt. Ltd.",
+   "vendor_gstin": "24AAQCP7788Q1Z2",
+   "invoice_number": "PEC-3391",
+   "invoice_date": "2026-12-11",
+   "po_number": "PO-2026-020",
+   "invoice_total": 91450.0,
+   "line_items": [
+    {
+     "item_code": "ITM-160",
+     "quantity": 500,
+     "unit_price": 155
+    }
+   ]
+  }
+ },
+ {
+  "id": "T25",
+  "title": "Invoice number missing",
+  "template": "E",
+  "file": "T25_invoice_number_missing.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "MISSING_INVOICE_NUMBER"
+  ],
+  "expected_po": "PO-2026-021",
+  "fields": {
+   "vendor_name": "Meridian Circuits Pvt. Ltd.",
+   "vendor_gstin": "27AABAA4100A1Z1",
+   "invoice_number": null,
+   "invoice_date": "2026-12-12",
+   "po_number": "PO-2026-021",
+   "invoice_total": 23010.0,
+   "line_items": [
+    {
+     "item_code": "ITM-161",
+     "quantity": 25,
+     "unit_price": 780
+    }
+   ]
+  }
+ },
+ {
+  "id": "T26",
+  "title": "Total not printed but derivable",
+  "template": "E",
+  "file": "T26_total_not_printed_but_derivable.pdf",
+  "scanned": false,
+  "expected_status": "APPROVAL_READY",
+  "expected_codes": [],
+  "expected_po": "PO-2026-022",
+  "fields": {
+   "vendor_name": "Trinetra Automation Pvt. Ltd.",
+   "vendor_gstin": "24AABDD4121D1Z1",
+   "invoice_number": "TA/26-27/351",
+   "invoice_date": "2026-12-13",
+   "po_number": "PO-2026-022",
+   "invoice_total": null,
+   "line_items": [
+    {
+     "item_code": "ITM-162",
+     "quantity": 120,
+     "unit_price": 185
+    }
+   ]
+  }
+ },
+ {
+  "id": "T27",
+  "title": "Bundled line items",
+  "template": "D",
+  "file": "T27_bundled_line_items.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "UNMATCHED_ITEMS"
+  ],
+  "expected_po": "PO-2026-023",
+  "fields": {
+   "vendor_name": "Saffron Polymers Pvt. Ltd.",
+   "vendor_gstin": "07AABHH4149H1Z4",
+   "invoice_number": "SP/0977",
+   "invoice_date": "2026-12-14",
+   "po_number": "PO-2026-023",
+   "invoice_total": 81420.0,
+   "line_items": [
+    {
+     "item_code": null,
+     "quantity": 1,
+     "unit_price": 69000
+    }
+   ]
+  }
+ },
+ {
+  "id": "T28",
+  "title": "Purchase order closed",
+  "template": "A",
+  "file": "T28_purchase_order_closed.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "PO_NOT_OPEN"
+  ],
+  "expected_po": "PO-2026-024",
+  "fields": {
+   "vendor_name": "Deccan Sensors Pvt. Ltd.",
+   "vendor_gstin": "27AABJJ4156J1Z7",
+   "invoice_number": "DS-4478",
+   "invoice_date": "2026-12-15",
+   "po_number": "PO-2026-024",
+   "invoice_total": 32568.0,
+   "line_items": [
+    {
+     "item_code": "ITM-165",
+     "quantity": 30,
+     "unit_price": 920
+    }
+   ]
+  }
+ },
+ {
+  "id": "T29",
+  "title": "Total and tax not printed",
+  "template": "E",
+  "file": "T29_total_and_tax_not_printed.pdf",
+  "scanned": false,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "MISSING_INVOICE_TOTAL",
+   "TAX_UNVERIFIABLE"
+  ],
+  "expected_po": "PO-2026-025",
+  "fields": {
+   "vendor_name": "Vindhya Metal Works Ltd.",
+   "vendor_gstin": "29AABKK4163K1Z1",
+   "invoice_number": "VMW/2301",
+   "invoice_date": "2026-12-16",
+   "po_number": "PO-2026-025",
+   "invoice_total": null,
+   "line_items": [
+    {
+     "item_code": "ITM-166",
+     "quantity": 60,
+     "unit_price": 540
+    }
+   ]
+  }
+ },
+ {
+  "id": "T30",
+  "title": "Scanned invoice with overcharge",
+  "template": "B",
+  "file": "T30_scanned_invoice_with_overcharge.pdf",
+  "scanned": true,
+  "expected_status": "HOLD_FOR_REVIEW",
+  "expected_codes": [
+   "PO_BALANCE_EXCEEDED",
+   "PRICE_VARIANCE"
+  ],
+  "expected_po": "PO-2026-026",
+  "fields": {
+   "vendor_name": "Pinnacle Bearings Pvt. Ltd.",
+   "vendor_gstin": "24AABMM4177M1Z7",
+   "invoice_number": "PB-1002",
+   "invoice_date": "2026-12-18",
+   "po_number": "PO-2026-026",
+   "invoice_total": 101775.0,
+   "line_items": [
+    {
+     "item_code": "ITM-167",
+     "quantity": 250,
+     "unit_price": 345
+    }
+   ]
+  }
+ }
+]

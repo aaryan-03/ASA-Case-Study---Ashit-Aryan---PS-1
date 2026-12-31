@@ -590,7 +590,7 @@ with st.sidebar:
     name = ai_extractor.provider()
     if name == "offline":
         st.info("**No AI model configured.** Extraction uses offline rules that understand the sample "
-                "layouts. Set GEMINI_API_KEY, ANTHROPIC_API_KEY or EXTRACTOR=ollama.")
+                "layouts. Set GEMINI_API_KEY, ANTHROPIC_API_KEY, EXTRACTOR=ollama or EXTRACTOR=copilot.")
     else:
         st.success(f"AI extraction: **{ai_extractor.model_name(name) or name}**")
 

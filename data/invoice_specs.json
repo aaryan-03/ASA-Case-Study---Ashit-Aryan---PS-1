@@ -1,0 +1,1328 @@
+[
+ {
+  "id": "T01",
+  "file": "T01_clean_invoice_intra_state.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Meridian Circuits Pvt. Ltd.",
+   "vendor_gstin": "27AABAA4100A1Z1",
+   "address": "Plot 12, Industrial Area, Pune, Maharashtra",
+   "invoice_number": "MC/2611/041",
+   "invoice_date": "2026-11-18",
+   "po_number": "PO-2026-001",
+   "items": [
+    {
+     "desc": "Microcontroller board",
+     "code": "ITM-101",
+     "qty": 100,
+     "price": 640,
+     "rate": 18,
+     "value": 64000
+    },
+    {
+     "desc": "Relay module 24V",
+     "code": "ITM-102",
+     "qty": 200,
+     "price": 185,
+     "rate": 18,
+     "value": 37000
+    }
+   ],
+   "taxable_total": 101000,
+   "cgst": 9090.0,
+   "sgst": 9090.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 119180.0
+  }
+ },
+ {
+  "id": "T02",
+  "file": "T02_clean_invoice_inter_state_igst.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Shakti Electronics Pvt. Ltd.",
+   "vendor_gstin": "29AABBB4107B1Z4",
+   "address": "Plot 15, Industrial Area, Peenya, Bengaluru, Karnataka",
+   "invoice_number": "SE-1187",
+   "invoice_date": "2026-11-19",
+   "po_number": "PO-2026-002",
+   "items": [
+    {
+     "desc": "Proximity sensor",
+     "code": "ITM-103",
+     "qty": 50,
+     "price": 920,
+     "rate": 18,
+     "value": 46000
+    },
+    {
+     "desc": "Terminal block set",
+     "code": "ITM-104",
+     "qty": 100,
+     "price": 155,
+     "rate": 18,
+     "value": 15500
+    }
+   ],
+   "taxable_total": 61500,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 11070.0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 72570.0
+  }
+ },
+ {
+  "id": "T03",
+  "file": "T03_different_layout_and_labels.pdf",
+  "template": "F",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Trinetra Automation Pvt. Ltd.",
+   "vendor_gstin": "24AABDD4121D1Z1",
+   "address": "Plot 21, Industrial Area, Vadodara, Gujarat",
+   "invoice_number": "TA/26-27/308",
+   "invoice_date": "2026-11-20",
+   "po_number": "PO-2026-003",
+   "items": [
+    {
+     "desc": "Thermocouple probe",
+     "code": "ITM-105",
+     "qty": 60,
+     "price": 780,
+     "rate": 18,
+     "value": 46800
+    },
+    {
+     "desc": "Control cable 4 core",
+     "code": "ITM-106",
+     "qty": 500,
+     "price": 76,
+     "rate": 18,
+     "value": 38000
+    }
+   ],
+   "taxable_total": 84800,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 15264.0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 100064.0
+  }
+ },
+ {
+  "id": "T04",
+  "file": "T04_scanned_invoice.pdf",
+  "template": "B",
+  "scanned": true,
+  "skew": 1.8,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Blue Harbour Packaging Ltd.",
+   "vendor_gstin": "27AABEE4128E1Z4",
+   "address": "Plot 24, Industrial Area, Pune, Maharashtra",
+   "invoice_number": "BHP/7741",
+   "invoice_date": "2026-11-21",
+   "po_number": "PO-2026-004",
+   "items": [
+    {
+     "desc": "Corrugated carton 5 ply",
+     "code": "ITM-107",
+     "qty": 2000,
+     "price": 48,
+     "rate": 5,
+     "value": 96000
+    },
+    {
+     "desc": "Stretch film roll",
+     "code": "ITM-108",
+     "qty": 100,
+     "price": 420,
+     "rate": 18,
+     "value": 42000
+    }
+   ],
+   "taxable_total": 138000,
+   "cgst": 6180.0,
+   "sgst": 6180.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 150360.0
+  }
+ },
+ {
+  "id": "T05",
+  "file": "T05_multi_page_invoice.pdf",
+  "template": "C",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Kaveri Industrial Tools Pvt. Ltd.",
+   "vendor_gstin": "33AABFF4135F1Z7",
+   "address": "Plot 27, Industrial Area, Ambattur, Chennai, Tamil Nadu",
+   "invoice_number": "KIT-55021",
+   "invoice_date": "2026-11-23",
+   "po_number": "PO-2026-005",
+   "items": [
+    {
+     "desc": "Microcontroller board grade A",
+     "code": "ITM-109",
+     "qty": 10,
+     "price": 640,
+     "rate": 18,
+     "value": 6400
+    },
+    {
+     "desc": "Relay module 24V grade A",
+     "code": "ITM-110",
+     "qty": 15,
+     "price": 185,
+     "rate": 18,
+     "value": 2775
+    },
+    {
+     "desc": "Proximity sensor grade A",
+     "code": "ITM-111",
+     "qty": 20,
+     "price": 920,
+     "rate": 18,
+     "value": 18400
+    },
+    {
+     "desc": "Corrugated carton 5 ply grade A",
+     "code": "ITM-112",
+     "qty": 25,
+     "price": 48,
+     "rate": 18,
+     "value": 1200
+    },
+    {
+     "desc": "Pneumatic cylinder grade A",
+     "code": "ITM-113",
+     "qty": 30,
+     "price": 2350,
+     "rate": 18,
+     "value": 70500
+    },
+    {
+     "desc": "Control cable 4 core grade A",
+     "code": "ITM-114",
+     "qty": 35,
+     "price": 76,
+     "rate": 18,
+     "value": 2660
+    },
+    {
+     "desc": "Deep groove ball bearing grade A",
+     "code": "ITM-115",
+     "qty": 40,
+     "price": 310,
+     "rate": 18,
+     "value": 12400
+    },
+    {
+     "desc": "Safety helmet grade A",
+     "code": "ITM-116",
+     "qty": 45,
+     "price": 260,
+     "rate": 18,
+     "value": 11700
+    },
+    {
+     "desc": "SMPS power supply grade A",
+     "code": "ITM-117",
+     "qty": 10,
+     "price": 1480,
+     "rate": 18,
+     "value": 14800
+    },
+    {
+     "desc": "Hex bolt M10 box grade A",
+     "code": "ITM-118",
+     "qty": 15,
+     "price": 540,
+     "rate": 18,
+     "value": 8100
+    },
+    {
+     "desc": "Hydraulic oil 20L grade A",
+     "code": "ITM-119",
+     "qty": 20,
+     "price": 3900,
+     "rate": 18,
+     "value": 78000
+    },
+    {
+     "desc": "Stretch film roll grade A",
+     "code": "ITM-120",
+     "qty": 25,
+     "price": 420,
+     "rate": 18,
+     "value": 10500
+    },
+    {
+     "desc": "Microcontroller board grade B",
+     "code": "ITM-121",
+     "qty": 30,
+     "price": 640,
+     "rate": 18,
+     "value": 19200
+    },
+    {
+     "desc": "Relay module 24V grade B",
+     "code": "ITM-122",
+     "qty": 35,
+     "price": 185,
+     "rate": 18,
+     "value": 6475
+    },
+    {
+     "desc": "Proximity sensor grade B",
+     "code": "ITM-123",
+     "qty": 40,
+     "price": 920,
+     "rate": 18,
+     "value": 36800
+    },
+    {
+     "desc": "Corrugated carton 5 ply grade B",
+     "code": "ITM-124",
+     "qty": 45,
+     "price": 48,
+     "rate": 18,
+     "value": 2160
+    },
+    {
+     "desc": "Pneumatic cylinder grade B",
+     "code": "ITM-125",
+     "qty": 10,
+     "price": 2350,
+     "rate": 18,
+     "value": 23500
+    },
+    {
+     "desc": "Control cable 4 core grade B",
+     "code": "ITM-126",
+     "qty": 15,
+     "price": 76,
+     "rate": 18,
+     "value": 1140
+    },
+    {
+     "desc": "Deep groove ball bearing grade B",
+     "code": "ITM-127",
+     "qty": 20,
+     "price": 310,
+     "rate": 18,
+     "value": 6200
+    },
+    {
+     "desc": "Safety helmet grade B",
+     "code": "ITM-128",
+     "qty": 25,
+     "price": 260,
+     "rate": 18,
+     "value": 6500
+    },
+    {
+     "desc": "SMPS power supply grade B",
+     "code": "ITM-129",
+     "qty": 30,
+     "price": 1480,
+     "rate": 18,
+     "value": 44400
+    },
+    {
+     "desc": "Hex bolt M10 box grade B",
+     "code": "ITM-130",
+     "qty": 35,
+     "price": 540,
+     "rate": 18,
+     "value": 18900
+    },
+    {
+     "desc": "Hydraulic oil 20L grade B",
+     "code": "ITM-131",
+     "qty": 40,
+     "price": 3900,
+     "rate": 18,
+     "value": 156000
+    },
+    {
+     "desc": "Stretch film roll grade B",
+     "code": "ITM-132",
+     "qty": 45,
+     "price": 420,
+     "rate": 18,
+     "value": 18900
+    },
+    {
+     "desc": "Microcontroller board grade C",
+     "code": "ITM-133",
+     "qty": 10,
+     "price": 640,
+     "rate": 18,
+     "value": 6400
+    },
+    {
+     "desc": "Relay module 24V grade C",
+     "code": "ITM-134",
+     "qty": 15,
+     "price": 185,
+     "rate": 18,
+     "value": 2775
+    },
+    {
+     "desc": "Proximity sensor grade C",
+     "code": "ITM-135",
+     "qty": 20,
+     "price": 920,
+     "rate": 18,
+     "value": 18400
+    },
+    {
+     "desc": "Corrugated carton 5 ply grade C",
+     "code": "ITM-136",
+     "qty": 25,
+     "price": 48,
+     "rate": 18,
+     "value": 1200
+    },
+    {
+     "desc": "Pneumatic cylinder grade C",
+     "code": "ITM-137",
+     "qty": 30,
+     "price": 2350,
+     "rate": 18,
+     "value": 70500
+    },
+    {
+     "desc": "Control cable 4 core grade C",
+     "code": "ITM-138",
+     "qty": 35,
+     "price": 76,
+     "rate": 18,
+     "value": 2660
+    },
+    {
+     "desc": "Deep groove ball bearing grade C",
+     "code": "ITM-139",
+     "qty": 40,
+     "price": 310,
+     "rate": 18,
+     "value": 12400
+    },
+    {
+     "desc": "Safety helmet grade C",
+     "code": "ITM-140",
+     "qty": 45,
+     "price": 260,
+     "rate": 18,
+     "value": 11700
+    },
+    {
+     "desc": "SMPS power supply grade C",
+     "code": "ITM-141",
+     "qty": 10,
+     "price": 1480,
+     "rate": 18,
+     "value": 14800
+    },
+    {
+     "desc": "Hex bolt M10 box grade C",
+     "code": "ITM-142",
+     "qty": 15,
+     "price": 540,
+     "rate": 18,
+     "value": 8100
+    },
+    {
+     "desc": "Hydraulic oil 20L grade C",
+     "code": "ITM-143",
+     "qty": 20,
+     "price": 3900,
+     "rate": 18,
+     "value": 78000
+    },
+    {
+     "desc": "Stretch film roll grade C",
+     "code": "ITM-144",
+     "qty": 25,
+     "price": 420,
+     "rate": 18,
+     "value": 10500
+    }
+   ],
+   "taxable_total": 815045,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 146708.1,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 961753.1
+  }
+ },
+ {
+  "id": "T06",
+  "file": "T06_discount_and_freight.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Saffron Polymers Pvt. Ltd.",
+   "vendor_gstin": "07AABHH4149H1Z4",
+   "address": "Plot 33, Industrial Area, Okhla, New Delhi",
+   "invoice_number": "SP/0932",
+   "invoice_date": "2026-11-24",
+   "po_number": "PO-2026-006",
+   "items": [
+    {
+     "desc": "Stretch film roll",
+     "code": "ITM-145",
+     "qty": 300,
+     "price": 420,
+     "rate": 18,
+     "value": 126000
+    }
+   ],
+   "taxable_total": 124000,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 22320.0,
+   "discount": 2000,
+   "other_charges": 1500,
+   "invoice_total": 147820.0
+  }
+ },
+ {
+  "id": "T07",
+  "file": "T07_price_within_tolerance.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Deccan Sensors Pvt. Ltd.",
+   "vendor_gstin": "27AABJJ4156J1Z7",
+   "address": "Plot 36, Industrial Area, Pune, Maharashtra",
+   "invoice_number": "DS-4410",
+   "invoice_date": "2026-11-25",
+   "po_number": "PO-2026-007",
+   "items": [
+    {
+     "desc": "Proximity sensor",
+     "code": "ITM-146",
+     "qty": 100,
+     "price": 5030,
+     "rate": 18,
+     "value": 503000
+    }
+   ],
+   "taxable_total": 503000,
+   "cgst": 45270.0,
+   "sgst": 45270.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 593540.0
+  }
+ },
+ {
+  "id": "T08",
+  "file": "T08_invoice_date_missing.pdf",
+  "template": "E",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Vindhya Metal Works Ltd.",
+   "vendor_gstin": "29AABKK4163K1Z1",
+   "address": "Plot 39, Industrial Area, Peenya, Bengaluru, Karnataka",
+   "invoice_number": "VMW/2210",
+   "invoice_date": null,
+   "po_number": "PO-2026-008",
+   "items": [
+    {
+     "desc": "Hex bolt M10 box",
+     "code": "ITM-147",
+     "qty": 75,
+     "price": 540,
+     "rate": 18,
+     "value": 40500
+    }
+   ],
+   "taxable_total": 40500,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 7290.0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 47790.0
+  }
+ },
+ {
+  "id": "T09",
+  "file": "T09_no_po_reference_one_match.pdf",
+  "template": "E",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Lotus Cable Systems Pvt. Ltd.",
+   "vendor_gstin": "27AABLL4170L1Z4",
+   "address": "Plot 42, Industrial Area, Pune, Maharashtra",
+   "invoice_number": "LCS/811",
+   "invoice_date": "2026-11-27",
+   "po_number": null,
+   "items": [
+    {
+     "desc": "Control cable 4 core",
+     "code": "ITM-148",
+     "qty": 900,
+     "price": 76,
+     "rate": 18,
+     "value": 68400
+    },
+    {
+     "desc": "SMPS power supply",
+     "code": "ITM-149",
+     "qty": 30,
+     "price": 1480,
+     "rate": 18,
+     "value": 44400
+    }
+   ],
+   "taxable_total": 112800,
+   "cgst": 10152.0,
+   "sgst": 10152.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 133104.0
+  }
+ },
+ {
+  "id": "T10",
+  "file": "T10_second_part_billing_on_a_po.pdf",
+  "template": "F",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Pinnacle Bearings Pvt. Ltd.",
+   "vendor_gstin": "24AABMM4177M1Z7",
+   "address": "Plot 45, Industrial Area, Vadodara, Gujarat",
+   "invoice_number": "PB-0944",
+   "invoice_date": "2026-11-28",
+   "po_number": "PO-2026-010",
+   "items": [
+    {
+     "desc": "Deep groove ball bearing",
+     "code": "ITM-150",
+     "qty": 100,
+     "price": 310,
+     "rate": 18,
+     "value": 31000
+    }
+   ],
+   "taxable_total": 31000,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 5580.0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 36580.0
+  }
+ },
+ {
+  "id": "T11",
+  "file": "T11_split_po_invoice_1_of_3.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Aravalli Safety Gear LLP",
+   "vendor_gstin": "27AABNN4184N1Z1",
+   "address": "Plot 48, Industrial Area, Pune, Maharashtra",
+   "invoice_number": "ASG-101",
+   "invoice_date": "2026-12-01",
+   "po_number": "PO-2026-011",
+   "items": [
+    {
+     "desc": "Safety helmet",
+     "code": "ITM-151",
+     "qty": 80,
+     "price": 5000,
+     "rate": 18,
+     "value": 400000
+    }
+   ],
+   "taxable_total": 400000,
+   "cgst": 36000.0,
+   "sgst": 36000.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 472000.0
+  }
+ },
+ {
+  "id": "T12",
+  "file": "T12_split_po_invoice_2_of_3.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Aravalli Safety Gear LLP",
+   "vendor_gstin": "27AABNN4184N1Z1",
+   "address": "Plot 48, Industrial Area, Pune, Maharashtra",
+   "invoice_number": "ASG-109",
+   "invoice_date": "2026-12-09",
+   "po_number": "PO-2026-011",
+   "items": [
+    {
+     "desc": "Safety helmet",
+     "code": "ITM-151",
+     "qty": 70,
+     "price": 5000,
+     "rate": 18,
+     "value": 350000
+    }
+   ],
+   "taxable_total": 350000,
+   "cgst": 31500.0,
+   "sgst": 31500.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 413000.0
+  }
+ },
+ {
+  "id": "T13",
+  "file": "T13_split_po_invoice_3_exceeds_balance.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Aravalli Safety Gear LLP",
+   "vendor_gstin": "27AABNN4184N1Z1",
+   "address": "Plot 48, Industrial Area, Pune, Maharashtra",
+   "invoice_number": "ASG-117",
+   "invoice_date": "2026-12-17",
+   "po_number": "PO-2026-011",
+   "items": [
+    {
+     "desc": "Safety helmet",
+     "code": "ITM-151",
+     "qty": 60,
+     "price": 5000,
+     "rate": 18,
+     "value": 300000
+    }
+   ],
+   "taxable_total": 300000,
+   "cgst": 27000.0,
+   "sgst": 27000.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 354000.0
+  }
+ },
+ {
+  "id": "T14",
+  "file": "T14_price_over_tolerance.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Nimbus Power Controls Pvt. Ltd.",
+   "vendor_gstin": "33AABPP4191P1Z4",
+   "address": "Plot 51, Industrial Area, Ambattur, Chennai, Tamil Nadu",
+   "invoice_number": "NPC/3302",
+   "invoice_date": "2026-12-02",
+   "po_number": "PO-2026-012",
+   "items": [
+    {
+     "desc": "SMPS power supply",
+     "code": "ITM-152",
+     "qty": 100,
+     "price": 5250,
+     "rate": 18,
+     "value": 525000
+    }
+   ],
+   "taxable_total": 525000,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 94500.0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 619500.0
+  }
+ },
+ {
+  "id": "T15",
+  "file": "T15_quantity_over_order.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Coromandel Fasteners Ltd.",
+   "vendor_gstin": "27AABQQ4198Q1Z7",
+   "address": "Plot 54, Industrial Area, Pune, Maharashtra",
+   "invoice_number": "CF-7781",
+   "invoice_date": "2026-12-03",
+   "po_number": "PO-2026-013",
+   "items": [
+    {
+     "desc": "Hex bolt M10 box",
+     "code": "ITM-153",
+     "qty": 110,
+     "price": 540,
+     "rate": 18,
+     "value": 59400
+    }
+   ],
+   "taxable_total": 59400,
+   "cgst": 5346.0,
+   "sgst": 5346.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 70092.0
+  }
+ },
+ {
+  "id": "T16",
+  "file": "T16_gst_calculated_wrongly.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Sahyadri Lubricants Pvt. Ltd.",
+   "vendor_gstin": "07AABRR4205R1Z1",
+   "address": "Plot 57, Industrial Area, Okhla, New Delhi",
+   "invoice_number": "SL/5520",
+   "invoice_date": "2026-12-04",
+   "po_number": "PO-2026-014",
+   "items": [
+    {
+     "desc": "Hydraulic oil 20L",
+     "code": "ITM-154",
+     "qty": 40,
+     "price": 3900,
+     "rate": 18,
+     "value": 156000
+    }
+   ],
+   "taxable_total": 156000,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 29480.0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 185480.0
+  }
+ },
+ {
+  "id": "T17",
+  "file": "T17_wrong_gst_type.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Zenith Calibration Labs Pvt. Ltd.",
+   "vendor_gstin": "27AABSS4212S1Z4",
+   "address": "Plot 60, Industrial Area, Pune, Maharashtra",
+   "invoice_number": "ZCL-2290",
+   "invoice_date": "2026-12-05",
+   "po_number": "PO-2026-015",
+   "items": [
+    {
+     "desc": "Thermocouple probe",
+     "code": "ITM-155",
+     "qty": 45,
+     "price": 780,
+     "rate": 18,
+     "value": 35100
+    }
+   ],
+   "taxable_total": 35100,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 6318.0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 41418.0
+  }
+ },
+ {
+  "id": "T18",
+  "file": "T18_same_file_submitted_again.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": "T01",
+  "data": {
+   "vendor_name": "Meridian Circuits Pvt. Ltd.",
+   "vendor_gstin": "27AABAA4100A1Z1",
+   "address": "Plot 12, Industrial Area, Pune, Maharashtra",
+   "invoice_number": "MC/2611/041",
+   "invoice_date": "2026-11-18",
+   "po_number": "PO-2026-001",
+   "items": [
+    {
+     "desc": "Microcontroller board",
+     "code": "ITM-101",
+     "qty": 100,
+     "price": 640,
+     "rate": 18,
+     "value": 64000
+    },
+    {
+     "desc": "Relay module 24V",
+     "code": "ITM-102",
+     "qty": 200,
+     "price": 185,
+     "rate": 18,
+     "value": 37000
+    }
+   ],
+   "taxable_total": 101000,
+   "cgst": 9090.0,
+   "sgst": 9090.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 119180.0
+  }
+ },
+ {
+  "id": "T19",
+  "file": "T19_same_invoice_rescanned.pdf",
+  "template": "B",
+  "scanned": true,
+  "skew": -0.6,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Shakti Electronics Pvt. Ltd.",
+   "vendor_gstin": "29AABBB4107B1Z4",
+   "address": "Plot 15, Industrial Area, Peenya, Bengaluru, Karnataka",
+   "invoice_number": "SE-1187",
+   "invoice_date": "2026-11-19",
+   "po_number": "PO-2026-002",
+   "items": [
+    {
+     "desc": "Proximity sensor",
+     "code": "ITM-103",
+     "qty": 50,
+     "price": 920,
+     "rate": 18,
+     "value": 46000
+    },
+    {
+     "desc": "Terminal block set",
+     "code": "ITM-104",
+     "qty": 100,
+     "price": 155,
+     "rate": 18,
+     "value": 15500
+    }
+   ],
+   "taxable_total": 61500,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 11070.0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 72570.0
+  }
+ },
+ {
+  "id": "T20",
+  "file": "T20_look_alike_invoice_number.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Indus Carton Company Pvt. Ltd.",
+   "vendor_gstin": "29AABTT4219T1Z7",
+   "address": "Plot 63, Industrial Area, Peenya, Bengaluru, Karnataka",
+   "invoice_number": "ICC/410",
+   "invoice_date": "2026-12-06",
+   "po_number": "PO-2026-016",
+   "items": [
+    {
+     "desc": "Corrugated carton 5 ply",
+     "code": "ITM-156",
+     "qty": 2000,
+     "price": 48,
+     "rate": 5,
+     "value": 96000
+    }
+   ],
+   "taxable_total": 96000,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 4800.0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 100800.0
+  }
+ },
+ {
+  "id": "T21",
+  "file": "T21_no_po_reference_two_matches.pdf",
+  "template": "E",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Gomti Pneumatics Pvt. Ltd.",
+   "vendor_gstin": "27AABUU4226U1Z1",
+   "address": "Plot 66, Industrial Area, Pune, Maharashtra",
+   "invoice_number": "GP/1204",
+   "invoice_date": "2026-12-07",
+   "po_number": null,
+   "items": [
+    {
+     "desc": "Pneumatic cylinder",
+     "code": "ITM-157",
+     "qty": 20,
+     "price": 2350,
+     "rate": 18,
+     "value": 47000
+    }
+   ],
+   "taxable_total": 47000,
+   "cgst": 4230.0,
+   "sgst": 4230.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 55460.0
+  }
+ },
+ {
+  "id": "T22",
+  "file": "T22_inactive_vendor.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Orion Maintenance Services LLP",
+   "vendor_gstin": "27AABGG4142G1Z1",
+   "address": "Plot 30, Industrial Area, Pune, Maharashtra",
+   "invoice_number": "OMS-663",
+   "invoice_date": "2026-12-08",
+   "po_number": "PO-2026-019",
+   "items": [
+    {
+     "desc": "Conveyor belt joint kit",
+     "code": "ITM-159",
+     "qty": 10,
+     "price": 2650,
+     "rate": 18,
+     "value": 26500
+    }
+   ],
+   "taxable_total": 26500,
+   "cgst": 2385.0,
+   "sgst": 2385.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 31270.0
+  }
+ },
+ {
+  "id": "T23",
+  "file": "T23_vendor_not_in_master.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Nova Circuit Labs",
+   "vendor_gstin": "27AAKCN9090K1Z5",
+   "address": "Unit 4, Hinjawadi, Pune, Maharashtra",
+   "invoice_number": "NCL-0007",
+   "invoice_date": "2026-12-10",
+   "po_number": null,
+   "items": [
+    {
+     "desc": "Relay module 24V",
+     "code": "NCL-900",
+     "qty": 100,
+     "price": 190,
+     "rate": 18,
+     "value": 19000
+    }
+   ],
+   "taxable_total": 19000,
+   "cgst": 1710.0,
+   "sgst": 1710.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 22420.0
+  }
+ },
+ {
+  "id": "T24",
+  "file": "T24_gstin_does_not_match.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Palar Electro Components Pvt. Ltd.",
+   "vendor_gstin": "24AAQCP7788Q1Z2",
+   "address": "Plot 69, Industrial Area, Vadodara, Gujarat",
+   "invoice_number": "PEC-3391",
+   "invoice_date": "2026-12-11",
+   "po_number": "PO-2026-020",
+   "items": [
+    {
+     "desc": "Terminal block set",
+     "code": "ITM-160",
+     "qty": 500,
+     "price": 155,
+     "rate": 18,
+     "value": 77500
+    }
+   ],
+   "taxable_total": 77500,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 13950.0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 91450.0
+  }
+ },
+ {
+  "id": "T25",
+  "file": "T25_invoice_number_missing.pdf",
+  "template": "E",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Meridian Circuits Pvt. Ltd.",
+   "vendor_gstin": "27AABAA4100A1Z1",
+   "address": "Plot 12, Industrial Area, Pune, Maharashtra",
+   "invoice_number": null,
+   "invoice_date": "2026-12-12",
+   "po_number": "PO-2026-021",
+   "items": [
+    {
+     "desc": "Thermocouple probe",
+     "code": "ITM-161",
+     "qty": 25,
+     "price": 780,
+     "rate": 18,
+     "value": 19500
+    }
+   ],
+   "taxable_total": 19500,
+   "cgst": 1755.0,
+   "sgst": 1755.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 23010.0
+  }
+ },
+ {
+  "id": "T26",
+  "file": "T26_total_not_printed_but_derivable.pdf",
+  "template": "E",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Trinetra Automation Pvt. Ltd.",
+   "vendor_gstin": "24AABDD4121D1Z1",
+   "address": "Plot 21, Industrial Area, Vadodara, Gujarat",
+   "invoice_number": "TA/26-27/351",
+   "invoice_date": "2026-12-13",
+   "po_number": "PO-2026-022",
+   "items": [
+    {
+     "desc": "Relay module 24V",
+     "code": "ITM-162",
+     "qty": 120,
+     "price": 185,
+     "rate": 18,
+     "value": 22200
+    }
+   ],
+   "taxable_total": 22200,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 3996.0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": null
+  }
+ },
+ {
+  "id": "T27",
+  "file": "T27_bundled_line_items.pdf",
+  "template": "D",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Saffron Polymers Pvt. Ltd.",
+   "vendor_gstin": "07AABHH4149H1Z4",
+   "address": "Plot 33, Industrial Area, Okhla, New Delhi",
+   "invoice_number": "SP/0977",
+   "invoice_date": "2026-12-14",
+   "po_number": "PO-2026-023",
+   "items": [
+    {
+     "desc": "Packaging material supply, consolidated",
+     "code": null,
+     "qty": 1,
+     "price": 69000,
+     "rate": 18,
+     "value": 69000
+    }
+   ],
+   "taxable_total": 69000,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 12420.0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 81420.0
+  }
+ },
+ {
+  "id": "T28",
+  "file": "T28_purchase_order_closed.pdf",
+  "template": "A",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Deccan Sensors Pvt. Ltd.",
+   "vendor_gstin": "27AABJJ4156J1Z7",
+   "address": "Plot 36, Industrial Area, Pune, Maharashtra",
+   "invoice_number": "DS-4478",
+   "invoice_date": "2026-12-15",
+   "po_number": "PO-2026-024",
+   "items": [
+    {
+     "desc": "Proximity sensor",
+     "code": "ITM-165",
+     "qty": 30,
+     "price": 920,
+     "rate": 18,
+     "value": 27600
+    }
+   ],
+   "taxable_total": 27600,
+   "cgst": 2484.0,
+   "sgst": 2484.0,
+   "igst": 0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 32568.0
+  }
+ },
+ {
+  "id": "T29",
+  "file": "T29_total_and_tax_not_printed.pdf",
+  "template": "E",
+  "scanned": false,
+  "skew": 0.0,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Vindhya Metal Works Ltd.",
+   "vendor_gstin": "29AABKK4163K1Z1",
+   "address": "Plot 39, Industrial Area, Peenya, Bengaluru, Karnataka",
+   "invoice_number": "VMW/2301",
+   "invoice_date": "2026-12-16",
+   "po_number": "PO-2026-025",
+   "items": [
+    {
+     "desc": "Hex bolt M10 box",
+     "code": "ITM-166",
+     "qty": 60,
+     "price": 540,
+     "rate": 18,
+     "value": 32400
+    }
+   ],
+   "taxable_total": 32400,
+   "cgst": null,
+   "sgst": null,
+   "igst": null,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": null
+  }
+ },
+ {
+  "id": "T30",
+  "file": "T30_scanned_invoice_with_overcharge.pdf",
+  "template": "B",
+  "scanned": true,
+  "skew": -2.2,
+  "copy_of": null,
+  "data": {
+   "vendor_name": "Pinnacle Bearings Pvt. Ltd.",
+   "vendor_gstin": "24AABMM4177M1Z7",
+   "address": "Plot 45, Industrial Area, Vadodara, Gujarat",
+   "invoice_number": "PB-1002",
+   "invoice_date": "2026-12-18",
+   "po_number": "PO-2026-026",
+   "items": [
+    {
+     "desc": "Deep groove ball bearing",
+     "code": "ITM-167",
+     "qty": 250,
+     "price": 345,
+     "rate": 18,
+     "value": 86250
+    }
+   ],
+   "taxable_total": 86250,
+   "cgst": 0,
+   "sgst": 0,
+   "igst": 15525.0,
+   "discount": 0,
+   "other_charges": 0,
+   "invoice_total": 101775.0
+  }
+ }
+]

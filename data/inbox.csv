@@ -1,0 +1,31 @@
+email_id,received,sender,subject,file,case_id
+M001,2026-12-28 09:05:00,accounts@meridian-circuits.example,Invoice MC/2611/041 from Meridian Circuits Pvt. Ltd.,T01_clean_invoice_intra_state.pdf,T01
+M002,2026-12-28 09:52:00,accounts@shakti-electronics.example,Payment request: SE-1187,T02_clean_invoice_inter_state_igst.pdf,T02
+M003,2026-12-28 10:39:00,accounts@trinetra-automation.example,Trinetra Automation Pvt. Ltd. - tax invoice attached,T03_different_layout_and_labels.pdf,T03
+M004,2026-12-28 11:26:00,accounts@blue-harbour.example,Invoice BHP/7741 from Blue Harbour Packaging Ltd.,T04_scanned_invoice.pdf,T04
+M005,2026-12-28 12:13:00,accounts@kaveri-industrial.example,Payment request: KIT-55021,T05_multi_page_invoice.pdf,T05
+M006,2026-12-28 13:00:00,accounts@saffron-polymers.example,Saffron Polymers Pvt. Ltd. - tax invoice attached,T06_discount_and_freight.pdf,T06
+M007,2026-12-28 13:47:00,accounts@deccan-sensors.example,Invoice DS-4410 from Deccan Sensors Pvt. Ltd.,T07_price_within_tolerance.pdf,T07
+M008,2026-12-28 14:34:00,accounts@vindhya-metal.example,Payment request: VMW/2210,T08_invoice_date_missing.pdf,T08
+M009,2026-12-28 15:21:00,accounts@lotus-cable.example,Lotus Cable Systems Pvt. Ltd. - tax invoice attached,T09_no_po_reference_one_match.pdf,T09
+M010,2026-12-28 16:08:00,accounts@pinnacle-bearings.example,Invoice PB-0944 from Pinnacle Bearings Pvt. Ltd.,T10_second_part_billing_on_a_po.pdf,T10
+M011,2026-12-28 16:55:00,accounts@aravalli-safety.example,Payment request: ASG-101,T11_split_po_invoice_1_of_3.pdf,T11
+M012,2026-12-28 17:42:00,accounts@aravalli-safety.example,Aravalli Safety Gear LLP - tax invoice attached,T12_split_po_invoice_2_of_3.pdf,T12
+M013,2026-12-28 18:29:00,accounts@aravalli-safety.example,Invoice ASG-117 from Aravalli Safety Gear LLP,T13_split_po_invoice_3_exceeds_balance.pdf,T13
+M014,2026-12-28 19:16:00,accounts@nimbus-power.example,Payment request: NPC/3302,T14_price_over_tolerance.pdf,T14
+M015,2026-12-28 20:03:00,accounts@coromandel-fasteners.example,Coromandel Fasteners Ltd. - tax invoice attached,T15_quantity_over_order.pdf,T15
+M016,2026-12-28 20:50:00,accounts@sahyadri-lubricants.example,Invoice SL/5520 from Sahyadri Lubricants Pvt. Ltd.,T16_gst_calculated_wrongly.pdf,T16
+M017,2026-12-28 21:37:00,accounts@zenith-calibration.example,Payment request: ZCL-2290,T17_wrong_gst_type.pdf,T17
+M018,2026-12-28 22:24:00,accounts@meridian-circuits.example,Meridian Circuits Pvt. Ltd. - tax invoice attached,T18_same_file_submitted_again.pdf,T18
+M019,2026-12-28 23:11:00,accounts@shakti-electronics.example,Invoice SE-1187 from Shakti Electronics Pvt. Ltd.,T19_same_invoice_rescanned.pdf,T19
+M020,2026-12-28 23:58:00,accounts@indus-carton.example,Payment request: ICC/410,T20_look_alike_invoice_number.pdf,T20
+M021,2026-12-29 00:45:00,accounts@gomti-pneumatics.example,Gomti Pneumatics Pvt. Ltd. - tax invoice attached,T21_no_po_reference_two_matches.pdf,T21
+M022,2026-12-29 01:32:00,accounts@orion-maintenance.example,Invoice OMS-663 from Orion Maintenance Services LLP,T22_inactive_vendor.pdf,T22
+M023,2026-12-29 02:19:00,accounts@nova-circuit.example,Payment request: NCL-0007,T23_vendor_not_in_master.pdf,T23
+M024,2026-12-29 03:06:00,accounts@palar-electro.example,Palar Electro Components Pvt. Ltd. - tax invoice attached,T24_gstin_does_not_match.pdf,T24
+M025,2026-12-29 03:53:00,accounts@meridian-circuits.example,Invoice our latest supply from Meridian Circuits Pvt. Ltd.,T25_invoice_number_missing.pdf,T25
+M026,2026-12-29 04:40:00,accounts@trinetra-automation.example,Payment request: TA/26-27/351,T26_total_not_printed_but_derivable.pdf,T26
+M027,2026-12-29 05:27:00,accounts@saffron-polymers.example,Saffron Polymers Pvt. Ltd. - tax invoice attached,T27_bundled_line_items.pdf,T27
+M028,2026-12-29 06:14:00,accounts@deccan-sensors.example,Invoice DS-4478 from Deccan Sensors Pvt. Ltd.,T28_purchase_order_closed.pdf,T28
+M029,2026-12-29 07:01:00,accounts@vindhya-metal.example,Payment request: VMW/2301,T29_total_and_tax_not_printed.pdf,T29
+M030,2026-12-29 07:48:00,accounts@pinnacle-bearings.example,Pinnacle Bearings Pvt. Ltd. - tax invoice attached,T30_scanned_invoice_with_overcharge.pdf,T30
