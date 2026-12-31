@@ -1,0 +1,6 @@
+.env
+.streamlit/secrets.toml
+__pycache__/
+.pytest_cache/
+data/ap.db
+documents/uploaded_invoices/
