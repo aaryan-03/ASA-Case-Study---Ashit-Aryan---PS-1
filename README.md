@@ -1,0 +1,56 @@
+# AP Intelligence
+
+An invoice-intelligence demo built with Streamlit. It extracts invoice fields,
+checks vendors and purchase orders, detects duplicates, reconciles amounts, and
+provides a review recommendation. It does not make or record payments.
+
+## Open the dashboard
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=aaryan-03/ASA-Case-Study---Ashit-Aryan---PS-1&ref=main)
+
+Select **Create codespace**. The first launch builds the development
+environment, installs Python and system dependencies (including Tesseract),
+installs the requirements and GitHub Copilot CLI, and starts the dashboard.
+This initial setup can take several minutes. The dashboard opens automatically
+when the forwarded port is ready; otherwise, open port `8501` from the
+Codespaces **Ports** tab.
+
+On later visits, reopen the existing Codespace rather than creating another
+one. Its installed dependencies remain available while it is retained, and
+the app starts when the Codespace starts. GitHub Codespaces may stop inactive
+environments, and deleting or rebuilding one requires setup again.
+
+Each Codespace and its forwarded dashboard port are private to its owner by
+default. The button starts a Codespace; it is not a permanent public dashboard
+URL. Users need GitHub Codespaces access and available usage in their account
+or organization.
+
+## AI extraction
+
+The app's existing providers work as follows:
+
+- With `EXTRACTOR = "auto"` (the default), a configured Gemini key is preferred,
+  then Anthropic, then the installed GitHub Copilot CLI. If no provider is
+  available, it uses the offline parser.
+- The first time you use Copilot in a Codespace, sign in to the Copilot CLI if
+  it prompts you, using a GitHub account with Copilot access. The CLI runs in
+  the Codespace; it does not use a visitor's browser sign-in automatically.
+- To use an API provider instead, configure its key as a Codespaces secret or
+  environment variable (`GEMINI_API_KEY` or `ANTHROPIC_API_KEY`). Never commit
+  real keys to GitHub. Optional model names are `GEMINI_MODEL` and
+  `ANTHROPIC_MODEL`; see [.env.example](.env.example) for the supported settings.
+
+## Demo and data notes
+
+This is a demo, not a production invoice system. Each Codespace has its own
+local SQLite database; its data can be lost if the Codespace is deleted or
+rebuilt. Do not upload real or sensitive invoices.
+
+## Run locally
+
+For development, install the packages in `requirements.txt`, install the
+Tesseract OCR executable (see [OCR setup](docs/OCR_SETUP.md)), then run:
+
+```bash
+python -m streamlit run app.py
+```
