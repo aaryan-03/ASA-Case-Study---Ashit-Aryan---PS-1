@@ -6,7 +6,12 @@ provides a review recommendation. It does not make or record payments.
 
 ## Open the dashboard
 
-[Open the live AP Intelligence dashboard](https://sturdy-cod-4jggjwj5rrwphq9j5-8501.app.github.dev/) (private; available while this Codespace is running).
+[Deploy AP Intelligence to Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=aaryan-03%2FASA-Case-Study---Ashit-Aryan---PS-1&branch=main&mainModule=app.py). The repository must be public or accessible to the deploying Cloud account. Streamlit Cloud installs the Python dependencies from `requirements.txt` and system packages from `packages.txt`. After the first deployment, share the public app URL Cloud provides; viewers do not need access to the owner's GitHub account.
+
+For notebook-based setup and execution, [open Final_Runner.ipynb in Google Colab](https://colab.research.google.com/github/aaryan-03/ASA-Case-Study---Ashit-Aryan---PS-1/blob/main/Final_Runner.ipynb) or open [Final_Runner.ipynb](Final_Runner.ipynb) in Jupyter and run its cells from top to bottom. This installs the Python requirements and launches the app in the notebook environment (and installs Tesseract in Colab). The notebook's local app session is temporary; it does not deploy to Streamlit Community Cloud automatically.
+
+The Codespaces dashboard link below is private and is available only while that Codespace is running:
+[Open the Codespaces dashboard](https://sturdy-cod-4jggjwj5rrwphq9j5-8501.app.github.dev/).
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=aaryan-03/ASA-Case-Study---Ashit-Aryan---PS-1&ref=main)
 
