@@ -6,6 +6,8 @@ provides a review recommendation. It does not make or record payments.
 
 ## Open the dashboard
 
+[Open the live AP Intelligence dashboard](https://sturdy-cod-4jggjwj5rrwphq9j5-8501.app.github.dev/) (private; available while this Codespace is running).
+
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?repo=aaryan-03/ASA-Case-Study---Ashit-Aryan---PS-1&ref=main)
 
 Select **Create codespace**. The first launch builds the development
