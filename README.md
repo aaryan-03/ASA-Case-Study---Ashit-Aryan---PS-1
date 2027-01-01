@@ -4,7 +4,15 @@ An invoice-intelligence demo built with Streamlit. It extracts invoice fields,
 checks vendors and purchase orders, detects duplicates, reconciles amounts, and
 provides a review recommendation. It does not make or record payments.
 
-## Open the dashboard
+## 👋 Try the live dashboard
+
+**No installation or GitHub account is needed. Click the button to open the app in your browser:**
+
+<p align="center">
+  <a href="https://aaryan-03-asa-case-study---ashit-aryan---ps-1-app-tgohky.streamlit.app/">
+    <img src="https://img.shields.io/badge/▶%20OPEN%20LIVE%20DASHBOARD-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="▶ Open the live Streamlit dashboard" width="440">
+  </a>
+</p>
 
 [Deploy AP Intelligence to Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=aaryan-03%2FASA-Case-Study---Ashit-Aryan---PS-1&branch=main&mainModule=app.py). The repository must be public or accessible to the deploying Cloud account. Streamlit Cloud installs the Python dependencies from `requirements.txt` and system packages from `packages.txt`. After the first deployment, share the public app URL Cloud provides; viewers do not need access to the owner's GitHub account.
 
