@@ -41,7 +41,8 @@ Rules:
 Return only JSON with this structure:
 {"vendor_name":null,"vendor_gstin":null,"invoice_number":null,"invoice_date":null,"po_number":null,
 "currency":"INR","line_items":[{"description":null,"item_code":null,"quantity":null,"unit_price":null,
-"taxable_value":null,"tax_rate":null}],"taxable_total":null,"cgst":null,"sgst":null,"igst":null,
+"taxable_value":null,"tax_rate":null}],"taxable_total":null,"cgst":null,"cgst_rate":null,
+"sgst":null,"sgst_rate":null,"igst":null,"igst_rate":null,
 "other_charges":null,"discount":null,"invoice_total":null,"missing_fields":[],"ambiguous_fields":[],
 "extraction_notes":[]}
 """

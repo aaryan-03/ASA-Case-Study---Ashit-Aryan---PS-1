@@ -34,6 +34,10 @@ The app's existing providers work as follows:
 - With `EXTRACTOR = "auto"` (the default), a configured Gemini key is preferred,
   then Anthropic, then the installed GitHub Copilot CLI. If no provider is
   available, it uses the offline parser.
+- If an AI provider fails or times out, extraction falls back to local rules.
+  The fallback handles flattened invoice tables and printed invoice-level GST
+  rates when line rows omit rates; mixed or ambiguous tax rates remain subject
+  to manual review.
 - Google AI Studio's Gemini API is already supported. Create an API key in
   [Google AI Studio](https://aistudio.google.com/app/apikey), then add it to
   your GitHub account's **Settings → Codespaces → Codespaces secrets** as

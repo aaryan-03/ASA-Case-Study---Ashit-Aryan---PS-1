@@ -33,8 +33,11 @@ class Invoice(BaseModel):
     line_items: list[LineItem] = []
     taxable_total: Decimal | None = None
     cgst: Decimal | None = None
+    cgst_rate: Decimal | None = None
     sgst: Decimal | None = None
+    sgst_rate: Decimal | None = None
     igst: Decimal | None = None
+    igst_rate: Decimal | None = None
     other_charges: Decimal | None = None
     discount: Decimal | None = None
     invoice_total: Decimal | None = None
@@ -42,8 +45,8 @@ class Invoice(BaseModel):
     ambiguous_fields: list[str] = []
     extraction_notes: list[str] = []
 
-    @field_validator("taxable_total", "cgst", "sgst", "igst", "other_charges", "discount",
-                     "invoice_total", mode="before")
+    @field_validator("taxable_total", "cgst", "cgst_rate", "sgst", "sgst_rate", "igst", "igst_rate",
+                     "other_charges", "discount", "invoice_total", mode="before")
     @classmethod
     def _num(cls, v):
         return normalise.to_number(v)

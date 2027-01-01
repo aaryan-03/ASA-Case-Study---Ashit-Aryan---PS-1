@@ -51,6 +51,29 @@ def test_rounding_difference_is_tolerated():
     assert all(c.result == "pass" for c in reconciliation.arithmetic(invoice, None))
 
 
+def test_aggregate_gst_fallback_requires_a_complete_tax_type():
+    invoice = Invoice(line_items=[{"taxable_value": 1000}], taxable_total=1000,
+                      cgst=90, cgst_rate=9)
+    assert reconciliation.expected_tax(invoice) is None
+
+    invoice.sgst_rate = Decimal("9")
+    invoice.igst_rate = Decimal("18")
+    assert reconciliation.expected_tax(invoice) is None
+
+
+def test_missing_line_gst_rate_is_not_reported_as_a_po_rate_pass():
+    invoice = Invoice(po_number="PO-2026-001", line_items=[
+        {"item_code": "ITM-101", "quantity": 100, "unit_price": 640, "taxable_value": 64000}
+    ])
+    with db.connect() as conn:
+        po = db.rows(conn, "SELECT * FROM purchase_orders WHERE po_id=?", (invoice.po_number,))[0]
+        checks, _, _ = reconciliation.against_po(conn, invoice, po)
+
+    rate_check = next(check for check in checks if check.name == "Tax rate")
+    assert rate_check.result == "skip"
+    assert "No per-line GST rate is printed" in rate_check.message
+
+
 def test_concurrent_invoices_cannot_consume_the_same_balance():
     results = []
     threads = [threading.Thread(target=lambda c=c: results.append(run(c)[0]["status"]))

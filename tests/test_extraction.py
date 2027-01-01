@@ -4,7 +4,7 @@ from decimal import Decimal
 import pytest
 
 from helpers import TRUTH, run
-from src import ai_extractor, config, pdf_processor, pipeline, rule_parser
+from src import ai_extractor, config, pdf_processor, pipeline, reconciliation, rule_parser
 
 
 def test_gemini_defaults_to_available_flash_lite(monkeypatch):
@@ -61,6 +61,33 @@ def test_offline_tax_and_total_aliases_extract_amount_not_rate():
     assert invoice.igst == Decimal("180.00")
     assert invoice.other_charges == Decimal("25.00")
     assert invoice.invoice_total == Decimal("1385.00")
+
+
+def test_offline_column_table_and_summary_tax_rates_reconcile():
+    invoice = rule_parser.parse(
+        "ABC Components Private Limited\n"
+        "Invoice Number ABC-2026-101 Invoice Date 28-12-2026\n"
+        "Purchase Order PO-2041 Currency INR\n"
+        "Item Code Description Qty Unit Unit Price (INR) Taxable (INR)\n"
+        "IC-001 Industrial control module 300 Nos 1,000.00 300,000.00\n"
+        "IC-002 Power interface unit 200 Nos 1,000.00 200,000.00\n"
+        "Taxable Value I 500,000.00\n"
+        "CGST @ 9% I 45,000.00\n"
+        "SGST @ 9% I 45,000.00\n"
+        "GRAND TOTAL I 590,000.00\n"
+    )
+
+    assert len(invoice.line_items) == 2
+    assert [item.item_code for item in invoice.line_items] == ["IC-001", "IC-002"]
+    assert [item.taxable_value for item in invoice.line_items] == [
+        Decimal("300000.00"), Decimal("200000.00")]
+    assert invoice.taxable_total == Decimal("500000.00")
+    assert invoice.invoice_total == Decimal("590000.00")
+    assert (invoice.cgst_rate, invoice.sgst_rate) == (Decimal("9"), Decimal("9"))
+    assert reconciliation.expected_tax(invoice) == Decimal("90000.00")
+    checks = reconciliation.arithmetic(invoice, None)
+    gst_check = next(check for check in checks if check.name == "GST amount")
+    assert gst_check.result == "pass"
 
 
 @pytest.mark.parametrize(("label", "value", "expected"), [

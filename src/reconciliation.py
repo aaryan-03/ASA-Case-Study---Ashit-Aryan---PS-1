@@ -24,14 +24,23 @@ def computed_taxable(invoice: Invoice) -> Decimal | None:
 
 def expected_tax(invoice: Invoice) -> Decimal | None:
     taxable = computed_taxable(invoice)
-    if not invoice.line_items or taxable is None or \
-            any(i.tax_rate is None or i.taxable_value is None for i in invoice.line_items):
+    if not invoice.line_items or taxable is None:
         return None
-    gross = sum((i.taxable_value for i in invoice.line_items), ZERO)
-    if not gross:
+    if all(i.tax_rate is not None and i.taxable_value is not None for i in invoice.line_items):
+        gross = sum((i.taxable_value for i in invoice.line_items), ZERO)
+        if not gross:
+            return None
+        # Spread any header discount across lines in proportion to their value.
+        return money(sum((i.taxable_value * taxable / gross * i.tax_rate / 100
+                          for i in invoice.line_items), ZERO))
+
+    if invoice.igst_rate is not None and invoice.cgst_rate is None and invoice.sgst_rate is None:
+        rate = invoice.igst_rate
+    elif invoice.igst_rate is None and invoice.cgst_rate is not None and invoice.sgst_rate is not None:
+        rate = invoice.cgst_rate + invoice.sgst_rate
+    else:
         return None
-    # Spread any header discount across lines in proportion to their value.
-    return money(sum((i.taxable_value * taxable / gross * i.tax_rate / 100 for i in invoice.line_items), ZERO))
+    return money(taxable * rate / 100)
 
 
 def stated_tax(invoice: Invoice) -> Decimal | None:
@@ -191,6 +200,7 @@ def against_po(conn, invoice: Invoice, po: dict | None) -> tuple[list[Check], li
         add("Item match", "pass", f"All {len(matched)} lines tie to lines on {po['po_id']}.")
 
     price_issues, quantity_issues, rate_issues, billed = [], [], [], {}
+    missing_tax_rate = False
     for item, line in zip(invoice.line_items, matched):
         if not line:
             continue
@@ -201,6 +211,8 @@ def against_po(conn, invoice: Invoice, po: dict | None) -> tuple[list[Check], li
             price_issues.append(f"{code}: {inr(item.unit_price)} vs PO {inr(line['unit_price'])} (+{pct:.1f}%)")
         if item.tax_rate is not None and abs(item.tax_rate - line["tax_rate"]) > Decimal("0.01"):
             rate_issues.append(f"{code}: {qty(item.tax_rate)}% vs PO {qty(line['tax_rate'])}%")
+        elif item.tax_rate is None:
+            missing_tax_rate = True
     for code, quantity in billed.items():
         ordered = sum((l["quantity"] for l in lines if l["item_code"] == code), ZERO)
         total = used["quantities"].get(code, ZERO) + quantity
@@ -210,10 +222,16 @@ def against_po(conn, invoice: Invoice, po: dict | None) -> tuple[list[Check], li
     if billed:
         for name, issues, code, action in (
                 ("Unit price", price_issues, "PRICE_VARIANCE", "Ask the buyer to confirm the agreed price."),
-                ("Quantity", quantity_issues, "QUANTITY_VARIANCE", "Check the goods receipt note."),
-                ("Tax rate", rate_issues, "TAX_RATE_MISMATCH", "Verify the applicable GST rate.")):
+                ("Quantity", quantity_issues, "QUANTITY_VARIANCE", "Check the goods receipt note.")):
             if issues:
                 add(name, "hold", "; ".join(issues), code, action)
             else:
                 add(name, "pass", f"{name} within policy on every matched line.")
+        if rate_issues:
+            add("Tax rate", "hold", "; ".join(rate_issues), "TAX_RATE_MISMATCH",
+                "Verify the applicable GST rate.")
+        elif missing_tax_rate:
+            add("Tax rate", "skip", "No per-line GST rate is printed; PO tax rates could not be compared.")
+        else:
+            add("Tax rate", "pass", "Tax rate within policy on every matched line.")
     return checks, matched, position

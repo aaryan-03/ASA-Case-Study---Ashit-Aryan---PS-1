@@ -47,18 +47,18 @@ def _amount(labels: str, text: str) -> str | None:
 
 
 def _amount_values(labels: str, text: str) -> list[str]:
-    rate = r"(?:\s*@?\s*\(?\s*\d+(?:\.\d+)?\s*%\s*\)?)?"
-    pattern = re.compile(
-        rf"^\W*(?:{labels})\b\s*(?:amount\b\s*)?[:=–—-]?\s*{rate}\s*[:=–—-]?\s*{MONEY}",
-        re.IGNORECASE)
+    pattern = re.compile(rf"^\W*(?:{labels})\b(?P<rest>.*)$", re.IGNORECASE)
     label_only = re.compile(rf"^\W*(?:{labels})\b(?:\s+amount\b)?\s*[:=–—-]?\s*$", re.IGNORECASE)
     lines = text.splitlines()
     values = []
     for index, line in enumerate(lines):
         match = pattern.search(line)
         if match:
-            values.append(match.group(1).strip())
-        elif label_only.match(line) and index + 1 < len(lines):
+            found = _money_values(match["rest"])
+            if found:
+                values.append(found[0])
+                continue
+        if label_only.match(line) and index + 1 < len(lines):
             following = re.fullmatch(rf"\W*{MONEY}\W*", lines[index + 1].strip(), re.IGNORECASE)
             if following:
                 values.append(following.group(1).strip())
@@ -113,6 +113,22 @@ def _gst_amount_values(component: str, text: str) -> list[str]:
     return list(dict.fromkeys(values))
 
 
+def _gst_rate_values(component: str, text: str) -> list[str]:
+    values = []
+    for line in text.splitlines():
+        for label in GST_LABEL.finditer(line):
+            if label.lastgroup != component:
+                continue
+            before = line[:label.start()]
+            after = line[label.end():]
+            prefix = re.search(r"(\d{1,2}(?:\.\d+)?)\s*%\s*(?:@\s*)?$", before, re.IGNORECASE)
+            suffix = re.match(r"\s*(?:@\s*|at\s+)?(\d{1,2}(?:\.\d+)?)\s*%", after, re.IGNORECASE)
+            match = suffix or prefix
+            if match:
+                values.append(match.group(1))
+    return list(dict.fromkeys(values))
+
+
 def _has_conflicting_amounts(values: list[str]) -> bool:
     parsed = {normalise.to_number(value) for value in values}
     parsed.discard(None)
@@ -123,7 +139,7 @@ def _is_table_header(line: str) -> bool:
     description = re.search(r"\b(?:description|particulars|item|product|service)\b", line, re.IGNORECASE)
     quantity = re.search(r"\b(?:qty|quantity)\b", line, re.IGNORECASE)
     price = re.search(r"\b(?:rate|price|unit\s+cost)\b", line, re.IGNORECASE)
-    amount = re.search(r"\b(?:amount|value|total)\b", line, re.IGNORECASE)
+    amount = re.search(r"\b(?:amount|value|total|taxable)\b", line, re.IGNORECASE)
     return bool(description and quantity and price and amount)
 
 
@@ -242,6 +258,7 @@ def parse_with_raw(text: str) -> tuple[Invoice, dict]:
     invoice_numbers = _invoice_numbers(text)
     invoice_dates = _date_values(text)
     gst_amounts = {field: _gst_amount_values(field, text) for field in ("cgst", "sgst", "igst")}
+    gst_rates = {field: _gst_rate_values(field, text) for field in ("cgst", "sgst", "igst")}
     invoice_totals = _amount_values(FIELD_LABELS["invoice_total"], text)
     data = {
         "vendor_name": vendor,
@@ -253,8 +270,11 @@ def parse_with_raw(text: str) -> tuple[Invoice, dict]:
         "line_items": items,
         "taxable_total": _amount(FIELD_LABELS["taxable_total"], text),
         "cgst": gst_amounts["cgst"][0] if gst_amounts["cgst"] else None,
+        "cgst_rate": gst_rates["cgst"][0] if gst_rates["cgst"] else None,
         "sgst": gst_amounts["sgst"][0] if gst_amounts["sgst"] else None,
+        "sgst_rate": gst_rates["sgst"][0] if gst_rates["sgst"] else None,
         "igst": gst_amounts["igst"][0] if gst_amounts["igst"] else None,
+        "igst_rate": gst_rates["igst"][0] if gst_rates["igst"] else None,
         "other_charges": _amount(FIELD_LABELS["other_charges"], text),
         "discount": _amount(FIELD_LABELS["discount"], text),
         "invoice_total": invoice_totals[0] if invoice_totals else None,
@@ -266,6 +286,7 @@ def parse_with_raw(text: str) -> tuple[Invoice, dict]:
     ambiguous = [field for field, values in (
         ("invoice_total", invoice_totals),
         *gst_amounts.items(),
+        *((f"{field}_rate", values) for field, values in gst_rates.items()),
     ) if _has_conflicting_amounts(values)]
     if len(invoice_numbers) > 1:
         ambiguous.append("invoice_number")
