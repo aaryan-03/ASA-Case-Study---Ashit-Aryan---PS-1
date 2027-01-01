@@ -38,8 +38,9 @@ The app's existing providers work as follows:
   [Google AI Studio](https://aistudio.google.com/app/apikey), then add it to
   your GitHub account's **Settings → Codespaces → Codespaces secrets** as
   `GEMINI_API_KEY` (or create an organization Codespaces secret). Grant the
-  secret access to this repository and restart the Codespace so the app
-  receives it. Do not add it under **Actions secrets**. In the dashboard sidebar,
+  secret access to this repository, then rebuild the Codespace so the app
+  receives it. A restart alone does not refresh Codespaces secrets. Do not add
+  it under **Actions secrets**. In the dashboard sidebar,
   choose **Google Gemini** under **Extraction method**, or leave `auto` selected
   to prefer Gemini when the key is available.
 - The AI Studio API's free usage, model availability, and quotas depend on

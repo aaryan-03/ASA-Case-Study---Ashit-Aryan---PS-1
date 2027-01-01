@@ -61,14 +61,18 @@ def provider() -> str:
 
 
 def model_name(name: str) -> str:
-    defaults = {"gemini": "gemini-3.8-flash", "anthropic": "claude-haiku-5-5",
+    defaults = {"gemini": "gemini-3.5-flash-lite", "anthropic": "claude-haiku-5-5",
                 "ollama": "qwen2.5:7b", "copilot": "GitHub Copilot"}
     return os.getenv(f"{name.upper()}_MODEL") or defaults.get(name, "")
 
 
 def _post(url: str, **kwargs):
-    """One retry for rate limits and brief server errors."""
-    response = requests.post(url, **kwargs)
+    """One retry for network timeouts and brief provider errors."""
+    try:
+        response = requests.post(url, **kwargs)
+    except requests.Timeout:
+        time.sleep(2)
+        response = requests.post(url, **kwargs)
     if response.status_code in (429, 500, 503):
         time.sleep(5)
         response = requests.post(url, **kwargs)

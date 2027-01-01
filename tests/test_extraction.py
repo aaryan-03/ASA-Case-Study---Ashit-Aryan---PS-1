@@ -7,6 +7,11 @@ from helpers import TRUTH, run
 from src import ai_extractor, config, pdf_processor, pipeline, rule_parser
 
 
+def test_gemini_defaults_to_available_flash_lite(monkeypatch):
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    assert ai_extractor.model_name("gemini") == "gemini-3.5-flash-lite"
+
+
 @pytest.mark.parametrize("case_id", ["T01", "T03", "T04", "T05"])
 def test_layouts_are_read(case_id):
     fields = TRUTH[case_id]["fields"]
