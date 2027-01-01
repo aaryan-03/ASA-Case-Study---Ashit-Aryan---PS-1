@@ -34,6 +34,19 @@ The app's existing providers work as follows:
 - With `EXTRACTOR = "auto"` (the default), a configured Gemini key is preferred,
   then Anthropic, then the installed GitHub Copilot CLI. If no provider is
   available, it uses the offline parser.
+- Google AI Studio's Gemini API is already supported. Create an API key in
+  [Google AI Studio](https://aistudio.google.com/app/apikey), then add it to
+  your GitHub account's **Settings → Codespaces → Codespaces secrets** as
+  `GEMINI_API_KEY` (or create an organization Codespaces secret). Grant the
+  secret access to this repository and restart the Codespace so the app
+  receives it. Do not add it under **Actions secrets**. In the dashboard sidebar,
+  choose **Google Gemini** under **Extraction method**, or leave `auto` selected
+  to prefer Gemini when the key is available.
+- The AI Studio API's free usage, model availability, and quotas depend on
+  Google's current eligibility and usage policies; free access is not
+  guaranteed for every account or use. The invoice PDF and extracted text are
+  sent to Gemini for extraction. Do not send sensitive documents unless
+  permitted by your organization's data policies.
 - The first time you use Copilot in a Codespace, sign in to the Copilot CLI if
   it prompts you, using a GitHub account with Copilot access. The CLI runs in
   the Codespace; it does not use a visitor's browser sign-in automatically.
