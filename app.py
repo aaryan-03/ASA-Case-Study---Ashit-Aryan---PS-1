@@ -631,7 +631,14 @@ with st.sidebar:
     elif missing_setup.get(name):
         setup = {"gemini": "GEMINI_API_KEY", "anthropic": "ANTHROPIC_API_KEY",
                  "copilot": "the GitHub Copilot CLI"}[name]
-        st.warning(f"{setup} is not available. Extraction will fall back to offline rules.")
+        if name == "gemini":
+            st.warning(
+                "GEMINI_API_KEY is not available. On Streamlit Community Cloud, open this app's "
+                "Settings → Secrets, add `GEMINI_API_KEY = \"your-key\"`, save, and reload the app. "
+                "Until then, extraction falls back to offline rules."
+            )
+        else:
+            st.warning(f"{setup} is not available. Extraction will fall back to offline rules.")
     else:
         st.success(f"Selected extraction: **{ai_extractor.model_name(name) or name}**")
     if name == "ollama":

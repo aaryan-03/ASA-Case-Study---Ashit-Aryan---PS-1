@@ -35,6 +35,16 @@ def test_fresh_deployment_has_history_and_reset_can_be_locked(monkeypatch):
     assert not [b for b in at.button if b.label.startswith("Reset")]
 
 
+def test_missing_gemini_key_shows_streamlit_cloud_setup(monkeypatch):
+    st.cache_resource.clear()
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    at = AppTest.from_file(APP, default_timeout=90).run()
+    at.sidebar.selectbox[0].set_value("gemini").run()
+
+    assert not at.exception
+    assert any("Settings → Secrets" in message.value for message in at.warning)
+
+
 def test_several_inbox_emails_can_be_processed_as_a_batch():
     st.cache_resource.clear()
     at = AppTest.from_file(APP, default_timeout=90).run()

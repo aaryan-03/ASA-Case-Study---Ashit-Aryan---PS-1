@@ -44,14 +44,24 @@ The app's existing providers work as follows:
   rates when line rows omit rates; mixed or ambiguous tax rates remain subject
   to manual review.
 - Google AI Studio's Gemini API is already supported. Create an API key in
-  [Google AI Studio](https://aistudio.google.com/app/apikey), then add it to
-  your GitHub account's **Settings → Codespaces → Codespaces secrets** as
-  `GEMINI_API_KEY` (or create an organization Codespaces secret). Grant the
-  secret access to this repository, then rebuild the Codespace so the app
-  receives it. A restart alone does not refresh Codespaces secrets. Do not add
-  it under **Actions secrets**. In the dashboard sidebar,
-  choose **Google Gemini** under **Extraction method**, or leave `auto` selected
-  to prefer Gemini when the key is available.
+  [Google AI Studio](https://aistudio.google.com/app/apikey). For the deployed
+  Streamlit Community Cloud app, open the app's **Settings → Secrets** and add:
+
+  ```toml
+  GEMINI_API_KEY = "your-Google-AI-Studio-key"
+  ```
+
+  Save the settings and reload the app. Do not commit the key to this repository
+  or add it as a GitHub Actions secret. In the dashboard sidebar, choose
+  **Google Gemini** under **Extraction method**, or leave `auto` selected to
+  use Gemini when its key is configured. The sidebar reports whether the key
+  was found; an extraction result marked `offline rules (AI fallback)` means
+  the Gemini request failed and the review summary contains the failure class
+  or HTTP status.
+- If running in GitHub Codespaces instead, add the key as a Codespaces secret
+  named `GEMINI_API_KEY`, grant it access to this repository, and rebuild the
+  Codespace so the app receives it. Do not use Codespaces secrets as a
+  substitute for the Streamlit Community Cloud app's own **Settings → Secrets**.
 - The AI Studio API's free usage, model availability, and quotas depend on
   Google's current eligibility and usage policies; free access is not
   guaranteed for every account or use. The invoice PDF and extracted text are
