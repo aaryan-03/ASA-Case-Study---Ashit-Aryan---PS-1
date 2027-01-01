@@ -3,6 +3,7 @@ import csv
 import json
 import os
 import re
+import shutil
 import sys
 import time
 from datetime import date
@@ -22,7 +23,7 @@ st.set_page_config(page_title="AP Intelligence", page_icon="🧾", layout="wide"
 
 try:    # keys set in Streamlit Cloud "secrets" become environment variables
     for key in ("GEMINI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_MODEL", "ANTHROPIC_MODEL",
-                "EXTRACTOR", "ADMIN_PASSWORD"):
+                "OLLAMA_HOST_URL", "OLLAMA_MODEL", "COPILOT_MODEL", "EXTRACTOR", "ADMIN_PASSWORD"):
         if key in st.secrets:
             os.environ[key] = str(st.secrets[key])
 except FileNotFoundError:
@@ -146,6 +147,7 @@ def preview(record, pages=4, width=None):
 def queue(jobs):
     if jobs:
         st.session_state.queue = jobs
+        st.session_state.queue_provider = st.session_state.extraction_provider
         go(MONITOR)
 
 
@@ -200,7 +202,7 @@ def stage_line(slot, stage, state, detail=""):
     slot.markdown(f"{ICON[state]} **{stage}**{extra}")
 
 
-def run_live(path, name, pace):
+def run_live(path, name, pace, extraction_provider):
     """Run the pipeline and redraw each stage as it really starts and finishes."""
     slots = {s: st.empty() for s in pipeline.STAGES}
     for stage, slot in slots.items():
@@ -214,7 +216,7 @@ def run_live(path, name, pace):
             time.sleep(0.4)
 
     try:
-        record = pipeline.process(path, name, on_stage=on_stage)
+        record = pipeline.process(path, name, on_stage=on_stage, extraction_provider=extraction_provider)
     except Exception as exc:          # show the failure where it happened; never report success
         stage_line(slots[active[0]], active[0], "reject", f"Failed: {type(exc).__name__}")
         st.error("Processing stopped and nothing was saved. Try the file again.")
@@ -228,12 +230,14 @@ def screen_monitor():
     st.header("Processing monitor")
     pace = st.toggle("Slow the stages down for a presentation (adds 0.4 s per stage)")
     jobs = st.session_state.pop("queue", [])
+    extraction_provider = st.session_state.pop(
+        "queue_provider", st.session_state.get("extraction_provider", ai_extractor.provider()))
     if jobs:
         done = []
         bar = st.progress(0.0, text=f"0 of {len(jobs)} finished")
         for number, (path, name) in enumerate(jobs, 1):
             st.subheader(safe(name))
-            record_id = run_live(path, name, pace)
+            record_id = run_live(path, name, pace, extraction_provider)
             if record_id:
                 done.append(record_id)
                 st.session_state.selected = record_id
@@ -546,6 +550,21 @@ def screen_investigate():
 # ------------------------------------------------------------ 5. audit
 def screen_audit():
     st.header("Audit history")
+    if not locked("admin-clear-audit"):
+        if st.button("Delete generated history"):
+            st.session_state.confirm_clear_audit = True
+        if st.session_state.get("confirm_clear_audit"):
+            st.warning("This deletes processed invoices and their audit events and line items. "
+                       "Seeded paid history, vendor and PO data, and policy settings are preserved.")
+            confirm, cancel = st.columns(2)
+            if confirm.button("Confirm deletion", type="primary"):
+                deleted = db.clear_generated_history()
+                st.session_state.confirm_clear_audit = False
+                st.session_state.pop("selected", None)
+                st.session_state.pop("last_run", None)
+                st.success(f"Deleted {deleted} generated invoice record(s) and their related history.")
+            if cancel.button("Cancel"):
+                st.session_state.confirm_clear_audit = False
     records = processed()
     if not records:
         st.info("No events yet.")
@@ -587,12 +606,36 @@ with st.sidebar:
     st.caption(f"{config.BUYER_NAME} is fictional. All records are synthetic.")
     screen = st.radio("Screen", SCREENS, key="screen", label_visibility="collapsed")
     st.divider()
-    name = ai_extractor.provider()
+    extraction_methods = {
+        "Offline rules": "offline",
+        "Google Gemini": "gemini",
+        "Anthropic Claude": "anthropic",
+        "Ollama (local)": "ollama",
+        "GitHub Copilot CLI": "copilot",
+    }
+    configured_provider = ai_extractor.provider()
+    provider_names = list(extraction_methods.values())
+    st.selectbox("Extraction method", provider_names,
+                 index=provider_names.index(configured_provider) if configured_provider in provider_names else 0,
+                 format_func=lambda value: next(label for label, name in extraction_methods.items()
+                                                if name == value),
+                 key="extraction_provider")
+    name = st.session_state.extraction_provider
+    missing_setup = {
+        "gemini": not os.getenv("GEMINI_API_KEY"),
+        "anthropic": not os.getenv("ANTHROPIC_API_KEY"),
+        "copilot": not shutil.which("copilot"),
+    }
     if name == "offline":
-        st.info("**No AI model configured.** Extraction uses offline rules that understand the sample "
-                "layouts. Set GEMINI_API_KEY, ANTHROPIC_API_KEY, EXTRACTOR=ollama or EXTRACTOR=copilot.")
+        st.info("Extraction uses the offline rule parser. AI providers can be selected here when configured.")
+    elif missing_setup.get(name):
+        setup = {"gemini": "GEMINI_API_KEY", "anthropic": "ANTHROPIC_API_KEY",
+                 "copilot": "the GitHub Copilot CLI"}[name]
+        st.warning(f"{setup} is not available. Extraction will fall back to offline rules.")
     else:
-        st.success(f"AI extraction: **{ai_extractor.model_name(name) or name}**")
+        st.success(f"Selected extraction: **{ai_extractor.model_name(name) or name}**")
+    if name == "ollama":
+        st.caption("Ollama must be running at the configured local endpoint; failures fall back to offline rules.")
 
 {INBOX: screen_inbox, MONITOR: screen_monitor, DASHBOARD: screen_dashboard,
  INVESTIGATE: screen_investigate, AUDIT: screen_audit}[screen]()

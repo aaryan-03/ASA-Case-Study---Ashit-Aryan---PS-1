@@ -35,14 +35,15 @@ def financial_year(iso_date: str | None) -> str | None:
 
 
 DATE_FORMATS = ("%Y-%m-%d", "%d-%m-%Y", "%d/%m/%Y", "%d.%m.%Y", "%d-%b-%Y", "%d %b %Y",
-                "%d %B %Y", "%d-%B-%Y", "%b %d, %Y", "%B %d, %Y")
+                "%d %B %Y", "%d-%B-%Y", "%d %b, %Y", "%d %B, %Y",
+                "%b %d, %Y", "%B %d, %Y", "%b %d %Y", "%B %d %Y")
 
 
 def to_date(value) -> date | None:
     """Indian day-first dates. Returns None rather than guessing."""
     if not value:
         return None
-    text = str(value).strip()
+    text = re.sub(r"(?<=\d)(?:st|nd|rd|th)\b", "", str(value).strip(), flags=re.IGNORECASE)
     for fmt in DATE_FORMATS:
         try:
             return datetime.strptime(text, fmt).date()

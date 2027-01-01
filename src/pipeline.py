@@ -30,7 +30,8 @@ def store_upload(data: bytes) -> Path:
     return path
 
 
-def process(pdf_path, file_name: str | None = None, on_stage=None, db_path=None) -> dict:
+def process(pdf_path, file_name: str | None = None, on_stage=None, db_path=None,
+            extraction_provider: str | None = None) -> dict:
     """Run every stage, store the result and return the stored record."""
     started = time.perf_counter()
     pdf_path = Path(pdf_path)
@@ -75,7 +76,7 @@ def process(pdf_path, file_name: str | None = None, on_stage=None, db_path=None)
 
     running(STAGES[2])
     if readable:
-        invoice, method, note, raw = ai_extractor.extract(pdf_path, document.text)
+        invoice, method, note, raw = ai_extractor.extract(pdf_path, document.text, extraction_provider)
     else:
         invoice, method, note, raw = Invoice(), "none", "", {}
         if not checks:

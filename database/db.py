@@ -95,6 +95,17 @@ def reset(path: Path | None = None) -> Path:
     return path
 
 
+def clear_generated_history(path: Path | None = None) -> int:
+    """Delete processed invoices and events while retaining paid history and master data."""
+    with connect(path, write=True) as conn:
+        conn.execute("DELETE FROM audit_logs WHERE invoice_id IN "
+                     "(SELECT invoice_id FROM invoices WHERE status<>?)", (config.PAID,))
+        conn.execute("DELETE FROM invoice_line_items WHERE invoice_id IN "
+                     "(SELECT invoice_id FROM invoices WHERE status<>?)", (config.PAID,))
+        deleted = conn.execute("DELETE FROM invoices WHERE status<>?", (config.PAID,)).rowcount
+    return deleted
+
+
 def ensure(path: Path | None = None) -> None:
     if not Path(path or config.DB_PATH).exists():
         reset(path)

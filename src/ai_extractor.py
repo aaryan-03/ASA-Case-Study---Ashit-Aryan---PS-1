@@ -177,9 +177,9 @@ def ungrounded_fields(invoice: Invoice, text: str) -> list[str]:
     return missing
 
 
-def extract(pdf_path, text: str) -> tuple[Invoice, str, str, dict]:
+def extract(pdf_path, text: str, provider_name: str | None = None) -> tuple[Invoice, str, str, dict]:
     """Return (invoice, method, note, values as returned). AI failure falls back to the parser."""
-    name = provider()
+    name = provider_name or provider()
     if name == "offline":
         invoice, raw = rule_parser.parse_with_raw(text)
         return invoice, "offline rules", "", raw
