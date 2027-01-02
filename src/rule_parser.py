@@ -5,14 +5,16 @@ cannot read is left null, which the rules engine turns into a hold. It never gue
 """
 import re
 
-from src import normalise
+from src import currency as currency_detection, normalise
 from src.config import BUYER_GSTIN
 from src.models import Invoice
 
 GSTIN_RE = re.compile(r"\b\d{2}[A-Z]{5}\d{4}[A-Z][0-9A-Z]Z[0-9A-Z]\b")
-MONEY = r"(?:Rs\.?|INR|₹)?\s*(-?[\d,]+(?:\.\d{1,2})?)(?![\d,.]|%)"
-NUMBER = r"[\d,]+(?:\.\d{1,2})?"
-MONEY_TOKEN = rf"(?:(?:Rs\.?|INR|₹)\s*)?{NUMBER}"
+MONEY_MARKER = r"(?:(?<![A-Z])[A-Z]{3}\b|US\$|CA\$|A\$|AU\$|NZ\$|C\$|R\$|MX\$|NT\$|" \
+               r"[$€£¥₹₩₽฿₺₦₱₫₪৳]|Rs\.?|Rp\.?|RM)"
+MONEY = rf"(\(?-?\s*{MONEY_MARKER}?\s*-?[\d,]+(?:[.,]\d+)?\)?)(?![\d,.]|%)"
+NUMBER = r"[\d,]+(?:[.,]\d+)?"
+MONEY_TOKEN = rf"-?\s*{MONEY_MARKER}\s*\(?-?{NUMBER}\)?|-?\s*\(?{NUMBER}\)?"
 PERCENT = r"\d{1,2}(?:\.\d+)?\s*%"
 UNIT = r"(?:nos?|pcs?|pieces?|units?|sets?|boxes?|kg|kgs?|g|grams?|l|ltr|litres?|m|meters?|hours?|hrs?)"
 # <sno> <description> <ITEM-CODE> <qty> <rate> <gst%> <taxable>
@@ -39,6 +41,27 @@ ROW_FLEX_PATTERNS = (
 def _first(pattern: str, text: str) -> str | None:
     match = re.search(pattern, text, re.IGNORECASE | re.MULTILINE)
     return match.group(1).strip() if match else None
+
+
+def currency_from_text(text: str) -> tuple[str | None, bool]:
+    result = currency_detection.detect_currency(text)
+    return result.currency_code, result.currency_status in ("ambiguous", "conflicting")
+
+
+def _original_total_text(labels: str, text: str) -> str | None:
+    label = re.compile(rf"^\W*(?:{labels})\b(?P<rest>.*)$", re.IGNORECASE)
+    printed_amount = re.compile(
+        r"(?:(?<![A-Z])[A-Z]{3}\b\s*|US\$|CA\$|A\$|AU\$|NZ\$|C\$|R\$|MX\$|NT\$|"
+        r"[$€£¥₹₩₽฿₺₦₱₫₪৳]|Rs\.?|Rp\.?|RM)?\s*"
+        r"-?[\d,]+(?:[.,]\d+)?\s*(?:[A-Z]{3}|[$€£¥₹₩₽฿₺₦₱₫₪৳])?",
+        re.IGNORECASE)
+    for line in text.splitlines():
+        match = label.search(line)
+        if match:
+            amount = printed_amount.search(match["rest"])
+            if amount:
+                return amount.group().strip()
+    return None
 
 
 def _amount(labels: str, text: str) -> str | None:
@@ -211,7 +234,7 @@ FIELD_LABELS = {
     "discount": "discount(?: amount)?|less discount",
     "invoice_total": "grand total|invoice total|total invoice value|total amount payable|"
                      "total payable|amount payable|payable amount|amount due|total due|net payable|"
-                     "invoice value|bill amount",
+                     "invoice value|bill amount|total",
 }
 DATE_LABEL = re.compile(
     r"\b(?:date\s+of\s+(?:invoice|supply)|invoice\s+(?:date|dt)|bill\s+(?:date|dt)|dated|date)\b"
@@ -249,6 +272,14 @@ def parse_with_raw(text: str) -> tuple[Invoice, dict]:
     for line in lines:
         item = _line_item(line, code_column, table_header)
         if item:
+            detected = currency_detection.detect_currency(line)
+            item.update(currency_code=detected.currency_code,
+                        currency_symbol=detected.currency_symbol,
+                        currency_status=detected.currency_status,
+                        currency_candidate_codes=sorted({
+                            candidate for amount in detected.amount_currency_evidence
+                            for candidate in amount.candidate_codes}),
+                        original_text=line)
             items.append(item)
 
     vendor = next((l for l in lines[:4] if not re.match(r"(?i)^(tax )?invoice\b|^bill of supply", l)), None)
@@ -260,13 +291,31 @@ def parse_with_raw(text: str) -> tuple[Invoice, dict]:
     gst_amounts = {field: _gst_amount_values(field, text) for field in ("cgst", "sgst", "igst")}
     gst_rates = {field: _gst_rate_values(field, text) for field in ("cgst", "sgst", "igst")}
     invoice_totals = _amount_values(FIELD_LABELS["invoice_total"], text)
+    currency_result = currency_detection.detect_currency(text)
+    if currency_result.currency_status == "resolved":
+        for item in items:
+            if item["currency_status"] == "unknown":
+                item["currency_code"] = currency_result.currency_code
+                item["currency_symbol"] = currency_result.currency_symbol
+                item["currency_status"] = "resolved"
+                item["currency_candidate_codes"] = [currency_result.currency_code]
     data = {
         "vendor_name": vendor,
         "vendor_gstin": gstins[0] if gstins else None,
         "invoice_number": invoice_numbers[0] if invoice_numbers else None,
         "invoice_date": invoice_dates[0] if invoice_dates else None,
         "po_number": _first(r"(?:P\.?O\.?\s*(?:no|number|ref(?:erence)?)|purchase order|order ref(?:erence)?)\s*\.?\s*[:\-]\s*(PO-[A-Z0-9\-]+)", text),
-        "currency": _first(r"currency\s*[:\-]\s*([A-Z]{3})", text) or "INR",
+        "currency_code": currency_result.currency_code,
+        "currency_symbol": currency_result.currency_symbol,
+        "currency_detection_method": currency_result.currency_detection_method,
+        "currency_confidence": currency_result.currency_confidence,
+        "currency_evidence": list(currency_result.currency_evidence),
+        "currency_status": currency_result.currency_status,
+        "amount_currency_evidence": [
+            {"original_text": item.original_text, "currency_code": item.currency_code,
+             "currency_symbol": item.currency_symbol, "candidate_codes": list(item.candidate_codes)}
+            for item in currency_result.amount_currency_evidence],
+        "original_total_text": _original_total_text(FIELD_LABELS["invoice_total"], text),
         "line_items": items,
         "taxable_total": _amount(FIELD_LABELS["taxable_total"], text),
         "cgst": gst_amounts["cgst"][0] if gst_amounts["cgst"] else None,
@@ -290,6 +339,8 @@ def parse_with_raw(text: str) -> tuple[Invoice, dict]:
     ) if _has_conflicting_amounts(values)]
     if len(invoice_numbers) > 1:
         ambiguous.append("invoice_number")
+    if currency_result.currency_status in ("ambiguous", "conflicting"):
+        ambiguous.append("currency")
     parsed_dates = {normalise.to_date(value) for value in invoice_dates}
     parsed_dates.discard(None)
     if len(parsed_dates) > 1:

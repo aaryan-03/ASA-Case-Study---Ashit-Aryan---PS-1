@@ -33,6 +33,18 @@ def test_ai_value_not_in_document_is_flagged():
     assert ai_extractor.ungrounded_fields(invoice, "Invoice A-1 total 5,52,000.00") == ["invoice_total"]
 
 
+def test_ai_currency_is_reconciled_to_document_evidence(tmp_path, monkeypatch):
+    pdf = tmp_path / "invoice.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+    monkeypatch.setattr(ai_extractor, "_gemini", lambda *_: '{"currency":"USD"}')
+    invoice, _, _, _ = ai_extractor.extract(pdf, "Currency: USD", "gemini")
+    assert invoice.currency == "USD"
+
+    monkeypatch.setattr(ai_extractor, "_gemini", lambda *_: '{"currency":"USD"}')
+    invoice, _, _, _ = ai_extractor.extract(pdf, "Total payable $100.00", "gemini")
+    assert invoice.currency is None and "currency" in invoice.ambiguous_fields
+
+
 @pytest.mark.parametrize("label,value", [
     ("Invoice Number", "A-1"),
     ("Tax Invoice No.", "2027/004.2"),
@@ -88,6 +100,16 @@ def test_offline_column_table_and_summary_tax_rates_reconcile():
     checks = reconciliation.arithmetic(invoice, None)
     gst_check = next(check for check in checks if check.name == "GST amount")
     assert gst_check.result == "pass"
+
+
+def test_offline_currency_requires_clear_document_evidence():
+    assert rule_parser.parse("Currency: USD\nInvoice total USD 120.00").currency == "USD"
+    assert rule_parser.parse("Currency: JPY\nInvoice total 120").currency == "JPY"
+
+    missing = rule_parser.parse("Invoice total 120.00")
+    ambiguous = rule_parser.parse("Invoice total $120.00")
+    assert missing.currency is None
+    assert ambiguous.currency is None and "currency" in ambiguous.ambiguous_fields
 
 
 @pytest.mark.parametrize(("label", "value", "expected"), [

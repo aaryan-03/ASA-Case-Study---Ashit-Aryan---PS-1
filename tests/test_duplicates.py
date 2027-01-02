@@ -42,6 +42,7 @@ def test_same_number_with_a_changed_amount_is_still_a_duplicate():
 def test_similar_vendor_spelling_is_flagged_not_rejected():
     original, _ = run("T01")
     invoice = Invoice(vendor_name="Meridian Circuit Pvt Ltd", invoice_number="MC-2611-041",
+                      currency_code="INR", currency_status="resolved",
                       invoice_date="2026-11-19", invoice_total=str(original["total_amount"]))
     with db.connect() as conn:
         checks = duplicate_detector.check(conn, invoice, None, "other-hash")

@@ -153,17 +153,31 @@ def process(pdf_path, file_name: str | None = None, on_stage=None, db_path=None,
             "number_key": normalise.invoice_key(invoice.invoice_number) or None,
             "financial_year": normalise.financial_year(invoice.invoice_date),
             "invoice_date": invoice.invoice_date, "po_id": po["po_id"] if po else None,
+            "currency_code": invoice.currency_code,
+            "currency_symbol": invoice.currency_symbol,
+            "currency_detection_method": invoice.currency_detection_method,
+            "currency_confidence": invoice.currency_confidence,
+            "currency_status": invoice.currency_status,
+            "currency_evidence": json.dumps(invoice.currency_evidence),
+            "amount_currency_evidence": json.dumps(
+                [item.model_dump(mode="json") for item in invoice.amount_currency_evidence]),
+            "original_total_text": invoice.original_total_text,
             "taxable_total": reconciliation.computed_taxable(invoice), "total_amount": total,
             "status": status, "summary": reason, "next_action": action,
             "file_name": file_name or pdf_path.name, "file_path": str(pdf_path), "file_hash": file_hash,
             "extraction_method": method, "extracted_json": json.dumps(extracted, default=str),
             "checks_json": json.dumps([c.as_dict() for c in checks]),
             "processing_ms": int((time.perf_counter() - started) * 1000), "created_at": db.now()}
+        invoice_columns = {row["name"] for row in conn.execute("PRAGMA table_info(invoices)")}
+        if "currency" in invoice_columns:
+            record["currency"] = invoice.currency_code or "UNKNOWN"
         invoice_id = db._insert(conn, "invoices", record)
         for index, item in enumerate(invoice.line_items):
             line = matched[index] if index < len(matched) else None
+            line_record = item.model_dump()
+            line_record["currency_candidate_codes"] = json.dumps(line_record["currency_candidate_codes"])
             db._insert(conn, "invoice_line_items", {
-                "invoice_id": invoice_id, **item.model_dump(),
+                "invoice_id": invoice_id, **line_record,
                 "po_item_code": line["item_code"] if line else None})
         for name, state, detail, timestamp in events:
             audit_logger.log(conn, invoice_id, f"{name} [{state}]", detail, timestamp)
@@ -181,10 +195,15 @@ def review(invoice_id: int, approve: bool, reviewer: str, note: str, db_path=Non
         if not row or row["status"] not in (config.APPROVAL_READY, config.HOLD):
             raise ValueError("This invoice is not waiting for a decision.")
         overrun = ""
+        if approve and row["currency_status"] != "resolved":
+            raise ValueError("Confirm the invoice currency before approving it.")
         if approve and row["po_id"]:
             policy = db.policy(conn)
             po = db.rows(conn, "SELECT * FROM purchase_orders WHERE po_id=?", (row["po_id"],))[0]
-            used = po_matcher.consumption(conn, row["po_id"], exclude=invoice_id)["value"]
+            consumption = po_matcher.consumption(conn, row["po_id"], exclude=invoice_id)
+            if not consumption["complete"]:
+                raise ValueError("Verify the currency of prior PO invoices before approving this invoice.")
+            used = consumption["value"]
             excess = used + (row["taxable_total"] or 0) - po["po_amount"] * (1 + policy.amount_tolerance)
             if excess > policy.rounding_tolerance:
                 overrun = f" Override: {row['po_id']} goes beyond its tolerance."

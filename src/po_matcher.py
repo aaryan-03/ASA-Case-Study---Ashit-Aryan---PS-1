@@ -2,9 +2,9 @@
 from decimal import Decimal
 
 from database.db import policy as load_policy, rows
-from src import normalise
+from src import config, normalise
 from src.config import CONSUMING
-from src.normalise import inr
+from src.normalise import format_currency
 from src.models import Check, Invoice, LineItem
 
 STAGE = "PO matching"
@@ -15,19 +15,29 @@ def po_lines(conn, po_id: str) -> list[dict]:
 
 
 def consumption(conn, po_id: str, exclude: int | None = None) -> dict:
-    """Value and quantities committed against a PO by earlier invoices."""
+    """Currency-compatible value and quantities committed against a PO."""
     marks = ",".join("?" * len(CONSUMING))
     args = [po_id, *CONSUMING, exclude or -1]
     where = f"po_id=? AND status IN ({marks}) AND invoice_id<>?"
-    billed = rows(conn, f"SELECT taxable_total FROM invoices WHERE {where}", args)
-    value = sum((r["taxable_total"] or Decimal(0) for r in billed), Decimal(0))
-    count = len(billed)
+    po_rows = rows(conn, "SELECT currency_code FROM purchase_orders WHERE po_id=?", (po_id,))
+    po_currency = po_rows[0]["currency_code"] if po_rows else None
+    billed = rows(conn, f"SELECT invoice_id, taxable_total, currency_code, currency_status FROM invoices WHERE {where}",
+                  args)
+    compatible = [r for r in billed if po_currency and r["currency_status"] == "resolved"
+                  and r["currency_code"] == po_currency]
+    unresolved_count = len(billed) - len(compatible)
+    value = sum((r["taxable_total"] or Decimal(0) for r in compatible), Decimal(0))
+    count = len(compatible)
     quantities: dict[str, Decimal] = {}
-    for r in rows(conn, f"SELECT po_item_code, quantity FROM invoice_line_items WHERE invoice_id IN "
+    compatible_ids = {r["invoice_id"] for r in compatible}
+    for r in rows(conn, f"SELECT invoice_id, po_item_code, quantity FROM invoice_line_items WHERE invoice_id IN "
                         f"(SELECT invoice_id FROM invoices WHERE {where})", args):
+        if r["invoice_id"] not in compatible_ids:
+            continue
         if r["po_item_code"]:
             quantities[r["po_item_code"]] = quantities.get(r["po_item_code"], Decimal(0)) + (r["quantity"] or 0)
-    return {"value": value, "count": count, "quantities": quantities}
+    return {"value": value, "count": count, "quantities": quantities,
+            "complete": unresolved_count == 0 and bool(po_currency), "unresolved_count": unresolved_count}
 
 
 def match_line(item: LineItem, lines: list[dict]) -> dict | None:
@@ -50,6 +60,8 @@ def _candidates(conn, invoice: Invoice, vendor: dict, value: float) -> list[dict
     day = invoice.invoice_date
     for po in rows(conn, "SELECT * FROM purchase_orders WHERE vendor_id=? AND status='open' ORDER BY po_id",
                    (vendor["vendor_id"],)):
+        if po["currency_code"] != invoice.currency_code:
+            continue
         if day and po["po_date"] > day:
             continue
         lines = po_lines(conn, po["po_id"])
@@ -58,10 +70,14 @@ def _candidates(conn, invoice: Invoice, vendor: dict, value: float) -> list[dict
                 and abs(i.unit_price - m["unit_price"]) <= m["unit_price"] * policy.price_tolerance
                 for i in invoice.line_items):
             continue
-        remaining = po["po_amount"] - consumption(conn, po["po_id"])["value"]
+        consumed = consumption(conn, po["po_id"])
+        if not consumed["complete"]:
+            continue
+        remaining = po["po_amount"] - consumed["value"]
         if value <= remaining + po["po_amount"] * policy.amount_tolerance:
             why = (f"all {len(invoice.line_items)} item(s) and prices match; PO dated {po['po_date']}; "
-                   f"PO value {inr(po['po_amount'])}, remaining {inr(remaining)}")
+                   f"PO value {format_currency(po['po_amount'], po['currency_code'])}, "
+                   f"remaining {format_currency(remaining, po['currency_code'])}")
             found.append({**po, "why": why})
     return found
 
@@ -71,6 +87,10 @@ def match(conn, invoice: Invoice, vendor: dict | None, value: float | None) -> t
     add = lambda *a, **k: checks.append(Check(STAGE, *a, **k))
     if not vendor:
         add("PO reference", "skip", "Vendor not identified, so no purchase order can be matched.")
+        return None, checks
+    if invoice.currency_status != "resolved" or invoice.currency_code not in config.SUPPORTED_CURRENCIES:
+        add("Currency compatibility", "skip",
+            "PO matching was not run because the invoice currency is missing or unsupported.")
         return None, checks
 
     po = None
@@ -85,6 +105,12 @@ def match(conn, invoice: Invoice, vendor: dict | None, value: float | None) -> t
         else:
             po = found[0]
             add("PO reference", "pass", f"Invoice quotes {po['po_id']}, which belongs to this vendor.")
+            if po["currency_code"] != invoice.currency_code:
+                add("PO currency", "hold",
+                    f"Invoice currency {invoice.currency_code} does not match PO currency "
+                    f"{po['currency_code'] or 'not recorded'}.",
+                    "PO_CURRENCY_MISMATCH", "Correct the invoice or ask procurement to verify the PO currency.")
+                return None, checks
     else:
         candidates = _candidates(conn, invoice, vendor, value or 0)
         if len(candidates) == 1:

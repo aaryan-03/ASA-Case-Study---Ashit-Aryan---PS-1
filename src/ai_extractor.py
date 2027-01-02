@@ -19,8 +19,8 @@ from pathlib import Path
 
 import requests
 
-from src import normalise, rule_parser
-from src.models import Invoice
+from src import currency as currency_detection, normalise, rule_parser
+from src.models import AmountCurrencyEvidence, Invoice
 
 PROMPT = """You are an invoice information extraction assistant.
 Extract information from the supplied vendor invoice.
@@ -30,6 +30,12 @@ Rules:
 2. Never invent missing values. Return null for fields you cannot identify.
 3. Do not calculate or correct any amount; copy what is printed.
 4. Preserve the original invoice number and PO reference.
+4a. Identify the currency used in the invoice. First inspect explicit currency codes and names.
+    If none is present, examine symbols attached to monetary values. Use supplier-country context
+    only to resolve an ambiguous symbol when supported by other evidence; location alone is not proof.
+    Do not assume INR or another default and do not convert amounts. Preserve the numeric amount,
+    original amount text, and symbol. Return an ISO 4217 code only when supported by the document;
+    otherwise use null for the code and preserve the symbol. Never invent currency information.
 5. vendor_name and vendor_gstin belong to the SELLER, never to the buyer.
 6. Extract every line item on every page. tax_rate is a percentage such as 18.
 7. invoice_date must be ISO yyyy-mm-dd. Indian invoices are day-first.
@@ -40,8 +46,10 @@ Rules:
 
 Return only JSON with this structure:
 {"vendor_name":null,"vendor_gstin":null,"invoice_number":null,"invoice_date":null,"po_number":null,
-"currency":"INR","line_items":[{"description":null,"item_code":null,"quantity":null,"unit_price":null,
-"taxable_value":null,"tax_rate":null}],"taxable_total":null,"cgst":null,"cgst_rate":null,
+"currency_code":null,"currency_symbol":null,"original_total_text":null,
+"line_items":[{"description":null,"item_code":null,"quantity":null,"unit_price":null,
+"taxable_value":null,"tax_rate":null,"currency_code":null,"currency_symbol":null,
+"original_text":null}],"taxable_total":null,"cgst":null,"cgst_rate":null,
 "sgst":null,"sgst_rate":null,"igst":null,"igst_rate":null,
 "other_charges":null,"discount":null,"invoice_total":null,"missing_fields":[],"ambiguous_fields":[],
 "extraction_notes":[]}
@@ -172,12 +180,15 @@ def ungrounded_fields(invoice: Invoice, text: str) -> list[str]:
         if value and re.sub(r"[\s,]", "", value).upper() not in compact:
             missing.append(field)
     # Only stand-alone amounts count: digits inside "PO-2026-001" or a date cannot vouch for one.
-    amounts = re.findall(r"(?<![\w./-])\d+(?:\.\d{1,2})?(?![\w/-]|\.\d)",
-                         re.sub(r"(?<=\d),(?=\d)", "", text))
-    numbers = {normalise.money(Decimal(n)) for n in amounts if "." in n or len(n) >= 3}
+    amounts = re.findall(r"(?<![\w./-])[+-]?(?:\d{1,3}(?:[ ,.'’]\d{3})+|\d+)(?:[.,]\d+)?"
+                         r"(?![\w/-]|\.\d)", text)
+    numbers = {normalise.to_number(n) for n in amounts
+               if len(re.sub(r"\D", "", n)) >= 3
+               or any(separator in n for separator in ".,") and len(re.sub(r"\D", "", n)) >= 2}
+    numbers.discard(None)
     for field in ("invoice_total", "taxable_total"):
         value = getattr(invoice, field)
-        if value is not None and normalise.money(value) not in numbers:
+        if value is not None and value not in numbers:
             missing.append(field)
     return missing
 
@@ -193,7 +204,52 @@ def extract(pdf_path, text: str, provider_name: str | None = None) -> tuple[Invo
                 "ollama": _ollama, "copilot": _copilot}[name]
         with open(pdf_path, "rb") as fh:
             raw = parse_raw(call(fh.read(), text))
-        return Invoice.model_validate(raw), f"AI: {model_name(name)}", "", raw
+        invoice = Invoice.model_validate(raw)
+        source_invoice, _ = rule_parser.parse_with_raw(text)
+        invoice.original_total_text = source_invoice.original_total_text
+        detection = currency_detection.detect_currency(
+            text, llm_code=invoice.currency_code, llm_symbol=invoice.currency_symbol)
+        invoice.currency_code = detection.currency_code
+        invoice.currency_symbol = detection.currency_symbol
+        invoice.currency_detection_method = detection.currency_detection_method
+        invoice.currency_confidence = detection.currency_confidence
+        invoice.currency_evidence = list(detection.currency_evidence)
+        invoice.currency_status = detection.currency_status
+        invoice.amount_currency_evidence = [
+            AmountCurrencyEvidence(original_text=item.original_text, currency_code=item.currency_code,
+                                   currency_symbol=item.currency_symbol,
+                                   candidate_codes=list(item.candidate_codes))
+            for item in detection.amount_currency_evidence]
+        for line_item in invoice.line_items:
+            compact_line = re.sub(r"[\s,]", "", line_item.original_text or "").upper()
+            compact_document = re.sub(r"[\s,]", "", text).upper()
+            if line_item.original_text and compact_line in compact_document:
+                line_detection = currency_detection.detect_currency(
+                    line_item.original_text, llm_code=line_item.currency_code,
+                    llm_symbol=line_item.currency_symbol)
+                line_item.currency_code = line_detection.currency_code
+                line_item.currency_symbol = line_detection.currency_symbol
+                line_item.currency_status = line_detection.currency_status
+                line_item.currency_candidate_codes = sorted({
+                    candidate for amount in line_detection.amount_currency_evidence
+                    for candidate in amount.candidate_codes})
+            elif detection.currency_status == "resolved" and not line_item.currency_code:
+                line_item.currency_code = detection.currency_code
+                line_item.currency_symbol = detection.currency_symbol
+                line_item.currency_status = "resolved"
+                line_item.currency_candidate_codes = [detection.currency_code]
+            elif line_item.currency_code:
+                original_symbol = line_item.currency_symbol
+                line_detection = currency_detection.detect_currency(
+                    "", llm_code=line_item.currency_code, llm_symbol=line_item.currency_symbol)
+                line_item.currency_code = line_detection.currency_code
+                line_item.currency_symbol = original_symbol
+                line_item.currency_status = line_detection.currency_status
+                line_item.currency_candidate_codes = []
+        if detection.currency_status != "resolved":
+            if "currency" not in invoice.ambiguous_fields:
+                invoice.ambiguous_fields.append("currency")
+        return invoice, f"AI: {model_name(name)}", "", raw
     except Exception as exc:  # network, quota, bad JSON, schema failure, unknown provider
         status = getattr(getattr(exc, "response", None), "status_code", None)
         reason = f"HTTP {status}" if status else type(exc).__name__

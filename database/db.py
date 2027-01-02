@@ -32,7 +32,7 @@ def connect(path: Path | None = None, write: bool = False):
 
 
 DECIMAL_COLUMNS = {"po_amount", "quantity", "unit_price", "tax_rate", "taxable_total",
-                   "total_amount", "taxable_value"}
+                   "total_amount", "taxable_value", "currency_confidence"}
 
 
 def rows(conn, sql, args=()) -> list[dict]:
@@ -72,6 +72,8 @@ def reset(path: Path | None = None) -> Path:
     for name, table in (("vendors.csv", "vendors"), ("purchase_orders.csv", "purchase_orders"),
                         ("po_line_items.csv", "po_line_items")):
         for record in _read_csv(name):
+            if table == "purchase_orders":
+                record["currency_code"] = "INR"
             _insert(conn, table, record)
     names = {v["vendor_id"]: v["vendor_name"] for v in _read_csv("vendors.csv")}
     po_lines = _read_csv("po_line_items.csv")
@@ -82,11 +84,18 @@ def reset(path: Path | None = None) -> Path:
             "invoice_number": h["invoice_number"], "number_key": normalise.invoice_key(h["invoice_number"]),
             "financial_year": normalise.financial_year(h["invoice_date"]),
             "invoice_date": h["invoice_date"], "po_id": h["po_id"],
+            "currency_code": "INR", "currency_symbol": "₹",
+            "currency_detection_method": "explicit_code", "currency_confidence": "1.00",
+            "currency_status": "resolved", "currency_evidence": '["Seed history currency code: INR."]',
             "taxable_total": h["taxable_total"], "total_amount": h["total_amount"],
+            "original_total_text": f"INR {h['total_amount']}",
             "status": config.PAID, "summary": "Historical record loaded at start-up.",
             "extraction_method": "history", "created_at": h["invoice_date"] + "T10:00:00"})
         _insert(conn, "invoice_line_items", {
             "invoice_id": invoice_id, "item_code": h["item_code"], "description": line["description"],
+            "currency_code": "INR", "currency_symbol": "₹",
+            "currency_status": "resolved", "currency_candidate_codes": '["INR"]',
+            "original_text": f"INR {h['taxable_total']}",
             "quantity": h["quantity"], "unit_price": line["unit_price"],
             "tax_rate": line["tax_rate"], "taxable_value": h["taxable_total"],
             "po_item_code": h["item_code"]})
@@ -107,5 +116,56 @@ def clear_generated_history(path: Path | None = None) -> int:
 
 
 def ensure(path: Path | None = None) -> None:
-    if not Path(path or config.DB_PATH).exists():
+    database_path = Path(path or config.DB_PATH)
+    if not database_path.exists():
         reset(path)
+        return
+    additions = {
+        "purchase_orders": {
+            "currency_code": "TEXT",
+        },
+        "invoices": {
+            "currency_code": "TEXT",
+            "currency_symbol": "TEXT",
+            "currency_detection_method": "TEXT NOT NULL DEFAULT 'unresolved'",
+            "currency_confidence": "TEXT",
+            "currency_status": "TEXT NOT NULL DEFAULT 'unknown'",
+            "currency_evidence": "TEXT NOT NULL DEFAULT '[]'",
+            "amount_currency_evidence": "TEXT NOT NULL DEFAULT '[]'",
+            "original_total_text": "TEXT",
+        },
+        "invoice_line_items": {
+            "currency_code": "TEXT",
+            "currency_symbol": "TEXT",
+            "currency_status": "TEXT NOT NULL DEFAULT 'unknown'",
+            "currency_candidate_codes": "TEXT NOT NULL DEFAULT '[]'",
+            "original_text": "TEXT",
+        },
+    }
+    with connect(database_path, write=True) as conn:
+        for table, columns_to_add in additions.items():
+            table_exists = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone()
+            if not table_exists:
+                continue
+            columns = {row["name"] for row in conn.execute(f"PRAGMA table_info({table})")}
+            for name, definition in columns_to_add.items():
+                if name not in columns:
+                    conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {definition}")
+        invoice_columns = {row["name"] for row in conn.execute("PRAGMA table_info(invoices)")}
+        if "currency" in invoice_columns:
+            for row in conn.execute("SELECT invoice_id, currency FROM invoices WHERE currency IS NOT NULL"):
+                code = str(row["currency"]).strip().upper()
+                if code in config.SUPPORTED_CURRENCIES and code != "INR":
+                    conn.execute(
+                        "UPDATE invoices SET currency_code=?, currency_detection_method='legacy', "
+                        "currency_status='resolved' WHERE invoice_id=? AND currency_code IS NULL",
+                        (code, row["invoice_id"]))
+        po_columns = {row["name"] for row in conn.execute("PRAGMA table_info(purchase_orders)")}
+        if "currency" in po_columns:
+            for row in conn.execute("SELECT po_id, currency FROM purchase_orders WHERE currency IS NOT NULL"):
+                code = str(row["currency"]).strip().upper()
+                if code in config.SUPPORTED_CURRENCIES and code != "INR":
+                    conn.execute(
+                        "UPDATE purchase_orders SET currency_code=? WHERE po_id=? AND currency_code IS NULL",
+                        (code, row["po_id"]))

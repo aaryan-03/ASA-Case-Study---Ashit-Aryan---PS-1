@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from database import db
 from src import ai_extractor, config, decision_engine, pdf_processor, pipeline, po_matcher
-from src.normalise import inr, qty, to_number
+from src.normalise import display_currency_amount, format_currency, qty, to_number, totals_by_currency
 
 st.set_page_config(page_title="AP Intelligence", page_icon="🧾", layout="wide")
 
@@ -91,8 +91,19 @@ def pretty(code):
     return code.replace("_", " ").capitalize().replace("Po ", "PO ").replace("Gstin", "GSTIN").replace("Ocr", "OCR")
 
 
-def amount(value):
-    return inr(to_number(value))
+def amount(value, currency, status=None, symbol=None, original_text=None):
+    resolved_status = status or ("resolved" if currency else "unknown")
+    return display_currency_amount(to_number(value), currency, resolved_status, symbol, original_text)
+
+
+def total_label(records):
+    totals = totals_by_currency(records)
+    values = [format_currency(value, currency) for currency, value in sorted(totals.items())]
+    unknown_count = sum(r.get("currency_status") != "resolved"
+                        for r in records if r.get("total_amount") is not None)
+    if unknown_count:
+        values.append(f"Currency not confirmed: totals omitted ({unknown_count} invoice(s))")
+    return " · ".join(values) or "—"
 
 
 def load(sql, args=()):
@@ -300,9 +311,9 @@ def dashboard_overview():
     cols[3].metric("Rejected / declined", count(config.REJECTED, config.DECLINED))
     cols = st.columns(4)
     cols[0].metric("Duplicates and suspected", sum(any("DUPLICATE" in c for c in v) for v in codes.values()))
-    cols[1].metric("Total value submitted", inr(sum((r["total_amount"] or 0 for r in records), to_number(0))))
-    cols[2].metric("Value on hold", inr(sum((r["total_amount"] or 0 for r in records
-                                             if r["status"] == config.HOLD), to_number(0))))
+    cols[1].metric("Total value submitted by currency", total_label(records))
+    cols[2].metric("Value on hold by currency", total_label([r for r in records
+                                                             if r["status"] == config.HOLD]))
     cols[3].metric("Approved by a person", count(config.APPROVED))
 
     if records:
@@ -318,7 +329,10 @@ def dashboard_overview():
         table = pd.DataFrame([{
             "Record": r["invoice_id"], "Status": label(r["status"]), "Vendor": r["vendor_name"] or "—",
             "Invoice no.": r["invoice_number"] or "—", "Invoice date": r["invoice_date"] or "—",
-            "PO": r["po_id"] or "—", "Total": inr(r["total_amount"]), "Reason": r["summary"],
+            "PO": r["po_id"] or "—",
+            "Currency": r["currency_code"] or "Not confirmed",
+            "Total": amount(r["total_amount"], r["currency_code"], r["currency_status"],
+                            r["currency_symbol"], r["original_total_text"]), "Reason": r["summary"],
             "File": r["file_name"], "Processed": r["created_at"].replace("T", " ")} for r in records])
         st.dataframe(table, hide_index=True)
         export_button("Export CSV", table, "invoice_history.csv")
@@ -330,10 +344,23 @@ def dashboard_overview():
     with db.connect() as conn:
         rows = []
         for po in db.rows(conn, "SELECT p.*, v.vendor_name FROM purchase_orders p JOIN vendors v USING(vendor_id)"):
-            used = po_matcher.consumption(conn, po["po_id"])["value"]
+            consumed = po_matcher.consumption(conn, po["po_id"])
+            used = consumed["value"]
+            if not consumed["complete"]:
+                if not wanted or po["po_id"] in wanted:
+                    rows.append({"PO": po["po_id"], "Vendor": po["vendor_name"],
+                                 "Currency": po["currency_code"] or "Not confirmed",
+                                 "PO value (excl. GST)": format_currency(po["po_amount"], po["currency_code"])
+                                 if po["currency_code"] else "Not confirmed",
+                                 "Committed": "Currency review required",
+                                 "Remaining": "Not calculated", "Used %": None})
+                continue
             if used and (not wanted or po["po_id"] in wanted) and (not vendors or po["vendor_name"] in vendors):
-                rows.append({"PO": po["po_id"], "Vendor": po["vendor_name"], "PO value (excl. GST)": inr(po["po_amount"]),
-                             "Committed": inr(used), "Remaining": inr(po["po_amount"] - used),
+                rows.append({"PO": po["po_id"], "Vendor": po["vendor_name"],
+                             "Currency": po["currency_code"] or "Not confirmed",
+                             "PO value (excl. GST)": format_currency(po["po_amount"], po["currency_code"]),
+                             "Committed": format_currency(used, po["currency_code"]),
+                             "Remaining": format_currency(po["po_amount"] - used, po["currency_code"]),
                              "Used %": float(round(used / po["po_amount"] * 100, 1))})
     if rows:
         frame = pd.DataFrame(rows)
@@ -396,8 +423,10 @@ def rules():
         values = {field: cols[i].number_input(text, 0.0, 25.0, float(getattr(policy, field) * 100), step=0.5)
                   for i, (field, text) in enumerate(percent.items())}
         cols = st.columns(3)
-        rounding = cols[0].number_input("Rounding tolerance (₹)", 0.0, 100.0, float(policy.rounding_tolerance))
-        charges = cols[1].number_input("Other charges limit (₹)", 0.0, 1000000.0, float(policy.max_other_charges))
+        rounding = cols[0].number_input("Rounding tolerance (invoice currency units)", 0.0, 100.0,
+                                        float(policy.rounding_tolerance))
+        charges = cols[1].number_input("Other charges limit (invoice currency units)", 0.0, 1000000.0,
+                                       float(policy.max_other_charges))
         ocr = cols[2].number_input("Minimum OCR confidence (%)", 0, 100, policy.min_ocr_confidence)
         inactive = st.selectbox("Invoice from an inactive vendor", ["reject", "hold"],
                                 index=["reject", "hold"].index(policy.inactive_vendor_action))
@@ -451,23 +480,43 @@ def screen_investigate():
         st.caption(f"Extracted by {record['extraction_method']}. Page numbers are found by searching the page text.")
         pages, raw = data.get("field_pages", {}), data.get("as_extracted", {})
         rows = []
+        amount_fields = {"taxable_total", "cgst", "sgst", "igst", "other_charges", "discount", "invoice_total"}
         for key, title in (("vendor_name", "Vendor"), ("vendor_gstin", "GSTIN"), ("invoice_number", "Invoice number"),
-                           ("invoice_date", "Invoice date"), ("po_number", "PO on invoice"), ("currency", "Currency"),
+                           ("invoice_date", "Invoice date"), ("po_number", "PO on invoice"),
+                           ("currency_code", "Currency code"),
                            ("taxable_total", "Taxable amount"), ("cgst", "CGST"), ("sgst", "SGST"), ("igst", "IGST"),
                            ("other_charges", "Other charges"), ("discount", "Discount"),
                            ("invoice_total", "Invoice total")):
-            rows.append({"Field": title, "Value": str(data.get(key) or "not found"),
-                         "As printed / returned": str(raw.get(key) if raw.get(key) is not None else "—"),
+            value = data.get(key)
+            if key in amount_fields:
+                value = amount(value, data.get("currency_code"), data.get("currency_status"),
+                               data.get("currency_symbol"),
+                               data.get("original_total_text") if key == "invoice_total" else None)
+            elif key == "currency_code" and data.get("currency_status") != "resolved":
+                value = "Currency not confirmed"
+            printed = data.get("original_total_text") if key == "invoice_total" else raw.get(key)
+            rows.append({"Field": title, "Value": str(value if value is not None else "not found"),
+                         "As printed / returned": str(printed if printed is not None else "—"),
                          "Page": str(pages.get(key, "—"))})
         st.dataframe(pd.DataFrame(rows), hide_index=True)
+        st.caption(
+            f"Currency status: {data.get('currency_status', 'unknown')} · "
+            f"Detection method: {data.get('currency_detection_method', 'unresolved')} · "
+            f"Confidence: {data.get('currency_confidence') or 'not scored'}")
+        if data.get("currency_evidence"):
+            st.caption("Currency evidence: " + "; ".join(safe(item) for item in data["currency_evidence"]))
         if data.get("derived_total"):
-            st.info(f"No total is printed. Derived total used for checks: {amount(data['derived_total'])}")
+            st.info(f"No total is printed. Derived total used for checks: "
+                    f"{amount(data['derived_total'], data.get('currency_code'), data.get('currency_status'), data.get('currency_symbol'))}")
         items = load("SELECT * FROM invoice_line_items WHERE invoice_id=?", (chosen,))
         st.markdown("**Line items**")
         st.dataframe(pd.DataFrame([{
             "Description": i["description"], "Item code": i["item_code"] or "—", "Quantity": qty(i["quantity"]),
-            "Unit price": inr(i["unit_price"]), "GST %": qty(i["tax_rate"]),
-            "Taxable value": inr(i["taxable_value"])} for i in items]), hide_index=True)
+            "Unit price": amount(i["unit_price"], i["currency_code"], i["currency_status"], i["currency_symbol"]),
+            "GST %": qty(i["tax_rate"]),
+            "Taxable value": amount(i["taxable_value"], i["currency_code"], i["currency_status"], i["currency_symbol"])}
+            for i in items]),
+            hide_index=True)
     with tabs[2]:
         vendor = load("SELECT * FROM vendors WHERE vendor_id=?", (record["vendor_id"],))
         st.markdown("**Vendor master record**")
@@ -487,11 +536,11 @@ def screen_investigate():
             position = data.get("po_position")
             if position:
                 cols = st.columns(4)
-                cols[0].metric("Billed by earlier invoices", amount(position["previously_billed"]))
-                cols[1].metric("Remaining before this one", amount(position["remaining_before"]))
-                cols[2].metric("This invoice (excl. GST)", amount(position["this_invoice"]))
+                cols[0].metric("Billed by earlier invoices", amount(position["previously_billed"], data["currency_code"], data["currency_status"], data["currency_symbol"]))
+                cols[1].metric("Remaining before this one", amount(position["remaining_before"], data["currency_code"], data["currency_status"], data["currency_symbol"]))
+                cols[2].metric("This invoice (excl. GST)", amount(position["this_invoice"], data["currency_code"], data["currency_status"], data["currency_symbol"]))
                 if "variance" in position:
-                    cols[3].metric("Cumulative variance to PO", amount(position["variance"]),
+                    cols[3].metric("Cumulative variance to PO", amount(position["variance"], data["currency_code"], data["currency_status"], data["currency_symbol"]),
                                    f"{position['variance_percent']}%", delta_color="off")
             st.markdown("**Invoice versus PO, line by line**")
             lines = {l["item_code"]: l for l in load("SELECT * FROM po_line_items WHERE po_id=?", (record["po_id"],))}
@@ -499,14 +548,20 @@ def screen_investigate():
             for i in load("SELECT * FROM invoice_line_items WHERE invoice_id=?", (chosen,)):
                 line = lines.get(i["po_item_code"], {})
                 comparison.append({"Item": i["description"], "Qty": qty(i["quantity"]),
-                                   "PO qty": qty(line.get("quantity")), "Price": inr(i["unit_price"]),
-                                   "PO price": inr(line.get("unit_price")), "GST %": qty(i["tax_rate"]),
+                                   "PO qty": qty(line.get("quantity")),
+                                   "Price": amount(i["unit_price"], i["currency_code"], i["currency_status"], i["currency_symbol"]),
+                                   "PO price": format_currency(line.get("unit_price"), po[0]["currency_code"]),
+                                   "GST %": qty(i["tax_rate"]),
                                    "PO GST %": qty(line.get("tax_rate"))})
             st.dataframe(pd.DataFrame(comparison), hide_index=True)
     with tabs[3]:
         st.markdown("**Tax reconciliation: stated on the invoice versus recomputed in Python**")
-        st.dataframe(pd.DataFrame([{"Component": t["component"], "Stated": amount(t["stated"]),
-                                    "Expected": amount(t["expected"])} for t in data.get("tax_summary", [])]),
+        st.dataframe(pd.DataFrame([{"Component": t["component"],
+                                    "Stated": amount(t["stated"], data.get("currency_code"), data.get("currency_status"),
+                                                     data.get("currency_symbol")),
+                                    "Expected": amount(t["expected"], data.get("currency_code"), data.get("currency_status"),
+                                                       data.get("currency_symbol"))}
+                                   for t in data.get("tax_summary", [])]),
                      hide_index=True)
     with tabs[4]:
         found = [c for c in checks if c["stage"] == "Duplicate detection"]
@@ -520,7 +575,11 @@ def screen_investigate():
                 with column:
                     st.markdown(f"**{title}: record #{row['invoice_id']}**")
                     st.dataframe(pd.DataFrame([("Invoice number", row["invoice_number"]), ("Date", row["invoice_date"]),
-                                           ("Total", inr(row["total_amount"])), ("File", row["file_name"]),
+                                           ("Currency", row["currency_code"] or "Not confirmed"),
+                                           ("Total", amount(row["total_amount"], row["currency_code"],
+                                                            row["currency_status"], row["currency_symbol"],
+                                                            row["original_total_text"])),
+                                           ("File", row["file_name"]),
                                            ("Status", config.LABELS[row["status"]])],
                                           columns=["Field", "Value"]).astype(str), hide_index=True)
                     preview(row, pages=1)

@@ -89,6 +89,21 @@ This is a demo, not a production invoice system. Each Codespace has its own
 local SQLite database; its data can be lost if the Codespace is deleted or
 rebuilt. Do not upload real or sensitive invoices.
 
+Invoice currency detection uses Babel's ISO 4217 metadata, explicit codes and
+names, amount-attached symbols, and supplier-country context for ambiguous
+symbols. The ISO code, source symbol, detection method, confidence, evidence,
+and original total text are retained. Confidence values are evidence tiers,
+not statistically calibrated probabilities. Missing, ambiguous, or conflicting
+currencies are held for review and displayed from their original text; there is
+no INR fallback or currency conversion.
+
+Purchase-order and duplicate amount comparisons require matching, resolved
+currency codes. Dashboard and export totals are grouped by currency, while
+unresolved values are omitted. Existing legacy invoices with a stored INR
+default are not relabeled; demo seed POs and history are explicitly identified
+as INR. Tax checks use the demo's India/GST rules and are not a substitute for
+jurisdiction-specific tax validation on international invoices.
+
 ## Run locally
 
 For development, install the packages in `requirements.txt`, install the

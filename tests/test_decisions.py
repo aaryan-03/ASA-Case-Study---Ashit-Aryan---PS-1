@@ -6,7 +6,8 @@ from reportlab.pdfgen import canvas
 
 from database import db
 from helpers import TRUTH, run
-from src import config, decision_engine, pipeline
+from src import config, decision_engine, pipeline, pdf_processor
+from src.models import Invoice
 
 
 def test_all_thirty_labelled_invoices_reach_the_expected_outcome():
@@ -71,6 +72,19 @@ def test_missing_invoice_number_is_held():
 def test_missing_invoice_date_is_held():
     record, codes = run("T08")
     assert record["status"] == config.HOLD and codes == {"MISSING_INVOICE_DATE"}
+
+
+def test_currency_must_be_explicit_and_supported():
+    document = pdf_processor.Document("Currency: JPY", 1, "text", None)
+    checks = decision_engine.readability(
+        document, Invoice(currency_code="JPY", currency_status="resolved"), "offline rules", "")
+    currency_check = next(check for check in checks if check.name == "Currency")
+    assert currency_check.result == "pass"
+
+    missing = decision_engine.readability(
+        pdf_processor.Document("Invoice total 100", 1, "text", None), Invoice(), "offline rules", "")
+    missing_currency = next(check for check in missing if check.name == "Currency")
+    assert missing_currency.code == "MISSING_CURRENCY"
 
 
 def test_missing_total_is_derived_only_when_everything_agrees():

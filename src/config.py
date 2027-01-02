@@ -3,6 +3,8 @@ from dataclasses import asdict, dataclass, fields, replace
 from decimal import Decimal
 from pathlib import Path
 
+from src.currency import ISO_CURRENCY_CODES
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 DB_PATH = DATA_DIR / "ap.db"
@@ -13,6 +15,7 @@ SCHEMA_PATH = ROOT / "database" / "schema.sql"
 BUYER_NAME = "Asteron Industrial Components Pvt. Ltd."
 BUYER_GSTIN = "27AAACA1111A1Z1"          # fictional
 BUYER_STATE_CODE = BUYER_GSTIN[:2]        # 27 = Maharashtra
+SUPPORTED_CURRENCIES = ISO_CURRENCY_CODES
 
 
 @dataclass(frozen=True)
@@ -21,7 +24,7 @@ class Policy:
     amount_tolerance: Decimal = Decimal("0.01")      # cumulative value may exceed the PO by 1%
     price_tolerance: Decimal = Decimal("0.01")       # unit price may exceed the PO price by 1%
     quantity_tolerance: Decimal = Decimal("0.02")    # cumulative quantity may exceed the PO by 2%
-    rounding_tolerance: Decimal = Decimal("1.00")    # rupees
+    rounding_tolerance: Decimal = Decimal("1.00")    # invoice currency units
     max_other_charges: Decimal = Decimal("5000.00")
     duplicate_amount_window: Decimal = Decimal("0.005")   # "similar amount" = within 0.5%
     near_duplicate_days: int = 7

@@ -4,6 +4,8 @@ from datetime import date, datetime
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from difflib import SequenceMatcher
 
+from src import currency as currency_metadata
+
 _SUFFIXES = {"pvt", "private", "ltd", "limited", "llp", "inc", "co", "company", "india", "the"}
 
 
@@ -59,16 +61,45 @@ def to_number(value) -> Decimal | None:
     if isinstance(value, Decimal):
         number = value
     else:
-        text = re.sub(r"(?i)rs\.?|inr|₹|,|\s|%", "", str(value))
+        raw = re.sub(r"(?i)\b(?:rs|rp|fr)\.\s*", "", str(value).strip())
+        negative = raw.startswith("(") and raw.endswith(")")
+        text = re.sub(r"[^\d,.'’+-]", "", raw).replace("’", "").replace("'", "")
+        if "," in text and "." in text:
+            decimal_separator = "," if text.rfind(",") > text.rfind(".") else "."
+            grouping_separator = "." if decimal_separator == "," else ","
+            text = text.replace(grouping_separator, "")
+            if decimal_separator == ",":
+                text = text.replace(",", ".")
+        elif "," in text:
+            parts = text.split(",")
+            grouped = len(parts) > 1 and len(parts[0]) in (1, 2, 3) \
+                and (all(len(part) == 3 for part in parts[1:])
+                     or len(parts) > 2 and len(parts[-1]) == 3
+                     and all(len(part) == 2 for part in parts[1:-1]))
+            if grouped:
+                text = "".join(parts)
+            else:
+                text = "".join(parts[:-1]) + "." + parts[-1]
+        elif text.count(".") > 1:
+            parts = text.split(".")
+            grouped = len(parts[0]) in (1, 2, 3) and all(len(part) == 3 for part in parts[1:])
+            if grouped:
+                text = "".join(parts)
+            else:
+                text = "".join(parts[:-1]) + "." + parts[-1]
         try:
             number = Decimal(text)
         except InvalidOperation:
             return None
+        if negative:
+            number = -abs(number)
     return number if number.is_finite() else None
 
 
-def money(value: Decimal) -> Decimal:
-    return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+def money(value: Decimal, currency: str | None = None) -> Decimal:
+    precision = currency_metadata.currency_precision(currency)
+    quantum = Decimal(1).scaleb(-precision)
+    return value.quantize(quantum, rounding=ROUND_HALF_UP)
 
 
 def qty(value) -> str:
@@ -79,11 +110,39 @@ def inr(amount) -> str:
     """Indian digit grouping: 525000 -> ₹5,25,000.00"""
     if amount is None:
         return "—"
-    amount = money(to_number(amount))
-    sign = "-" if amount < 0 else ""
-    whole, frac = f"{abs(amount):.2f}".split(".")
-    if len(whole) > 3:
-        head, tail = whole[:-3], whole[-3:]
-        head = re.sub(r"(?<=\d)(?=(\d\d)+$)", ",", head)
-        whole = f"{head},{tail}"
-    return f"{sign}₹{whole}.{frac}"
+    value = to_number(amount)
+    return "—" if value is None else currency_metadata.format_currency(money(value, "INR"), "INR")
+
+
+def format_currency(amount, currency: str | None, symbol: str | None = None) -> str:
+    """Format an amount with an explicit currency code; never imply conversion."""
+    if amount is None:
+        return "—"
+    value = to_number(amount)
+    if value is None or not currency_metadata.is_valid_currency(currency):
+        return "—"
+    return currency_metadata.format_currency(money(value, currency), currency, symbol=symbol)
+
+
+def display_currency_amount(value, currency: str | None, status: str | None,
+                            symbol: str | None = None, original_text: str | None = None) -> str:
+    """Keep unresolved source text visible without suggesting a currency or conversion."""
+    if value is None:
+        return "—"
+    if status == "resolved" and currency_metadata.is_valid_currency(currency):
+        return format_currency(value, currency, symbol)
+    printed = (original_text or "").strip()
+    if not printed:
+        number = str(value)
+        printed = f"{symbol}{number}" if symbol else number
+    return f"{printed} (Currency not confirmed)"
+
+
+def totals_by_currency(records: list[dict]) -> dict[str, Decimal]:
+    totals: dict[str, Decimal] = {}
+    for record in records:
+        currency, amount = record.get("currency_code"), record.get("total_amount")
+        if record.get("currency_status") == "resolved" and currency_metadata.is_valid_currency(currency) \
+                and amount is not None:
+            totals[currency] = totals.get(currency, Decimal(0)) + Decimal(str(amount))
+    return totals

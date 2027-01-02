@@ -1,5 +1,5 @@
 """Rule priority: readability, duplicates, vendor, PO, reconciliation, decision."""
-from src import config, normalise
+from src import config
 from src.ai_extractor import ungrounded_fields
 from src.models import Check, Invoice
 from src.pdf_processor import Document
@@ -29,8 +29,16 @@ def readability(document: Document, invoice: Invoice, method: str, note: str,
             f"MISSING_{field.upper()}", f"Ask the vendor for an invoice that shows the {label}."
             + (" Duplicate checking is unreliable without it." if field == "invoice_number" else "")
             + (" Verify the date manually." if field == "invoice_date" else ""))
-    add("Currency", invoice.currency == "INR", "Currency is INR.",
-        f"Currency is {invoice.currency}; only INR is supported.", "UNSUPPORTED_CURRENCY", "Process manually.")
+    if invoice.currency_status != "resolved" or invoice.currency_code not in config.SUPPORTED_CURRENCIES:
+        if invoice.currency_status == "conflicting":
+            code, message = "CURRENCY_CONFLICT", "Conflicting currency evidence was found on the invoice."
+        elif invoice.currency_status == "ambiguous":
+            code, message = "CURRENCY_AMBIGUOUS", "Currency evidence is ambiguous and needs human confirmation."
+        else:
+            code, message = "MISSING_CURRENCY", "Currency could not be determined from the invoice."
+        add("Currency", False, "", message, code, "Verify the currency on the invoice.")
+    else:
+        add("Currency", True, f"Currency is {invoice.currency_code}.", "", "", "")
     if method.startswith("AI"):
         loose = ungrounded_fields(invoice, document.text)
         add("AI grounding", not loose, "Key extracted values appear in the document text.",

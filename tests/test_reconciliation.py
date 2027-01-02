@@ -27,7 +27,8 @@ def test_held_invoices_do_not_consume_po_balance():
 
 def test_transposed_total_is_caught():
     """5,52,000 read as 5,25,000 no longer adds up."""
-    invoice = Invoice(line_items=[{"quantity": 100, "unit_price": 5520, "taxable_value": 552000, "tax_rate": 18}],
+    invoice = Invoice(currency_code="INR", currency_status="resolved",
+                      line_items=[{"quantity": 100, "unit_price": 5520, "taxable_value": 552000, "tax_rate": 18}],
                       taxable_total=552000, igst=99360, invoice_total=625000)
     codes = {c.code for c in reconciliation.arithmetic(invoice, None)}
     assert "TOTAL_MISMATCH" in codes
@@ -35,24 +36,34 @@ def test_transposed_total_is_caught():
 
 def test_indian_number_and_name_normalisation():
     assert normalise.inr(1000000) == "₹10,00,000.00"
+    assert normalise.format_currency(1000, "USD") == "$1,000.00"
+    assert normalise.totals_by_currency([
+        {"currency_code": "USD", "currency_status": "resolved", "total_amount": Decimal("12.50")},
+        {"currency_code": "INR", "currency_status": "resolved", "total_amount": Decimal("100")},
+        {"currency_code": "USD", "currency_status": "resolved", "total_amount": Decimal("0.50")},
+        {"currency_code": None, "currency_status": "unknown", "total_amount": Decimal("999")},
+    ]) == {"USD": Decimal("13.00"), "INR": Decimal("100")}
     assert normalise.name_key("Meridian Circuits Pvt. Ltd.") == normalise.name_key("MERIDIAN CIRCUITS PRIVATE LIMITED")
     assert normalise.financial_year("2027-03-31") == "2026-27"
 
 
 def test_money_arithmetic_is_exact():
     lines = [{"quantity": "3", "unit_price": "0.10", "taxable_value": "0.30", "tax_rate": "18"}]
-    total = reconciliation.computed_taxable(Invoice(line_items=lines * 3))
+    total = reconciliation.computed_taxable(
+        Invoice(currency_code="INR", currency_status="resolved", line_items=lines * 3))
     assert total == Decimal("0.90") and isinstance(total, Decimal)
 
 
 def test_rounding_difference_is_tolerated():
-    invoice = Invoice(line_items=[{"quantity": 75, "unit_price": 540, "taxable_value": 40500, "tax_rate": 18}],
+    invoice = Invoice(currency_code="INR", currency_status="resolved",
+                      line_items=[{"quantity": 75, "unit_price": 540, "taxable_value": 40500, "tax_rate": 18}],
                       taxable_total=40500, cgst=3645, sgst=3645, invoice_total="47790.50")
     assert all(c.result == "pass" for c in reconciliation.arithmetic(invoice, None))
 
 
 def test_aggregate_gst_fallback_requires_a_complete_tax_type():
-    invoice = Invoice(line_items=[{"taxable_value": 1000}], taxable_total=1000,
+    invoice = Invoice(currency_code="INR", currency_status="resolved",
+                      line_items=[{"taxable_value": 1000}], taxable_total=1000,
                       cgst=90, cgst_rate=9)
     assert reconciliation.expected_tax(invoice) is None
 
@@ -62,7 +73,7 @@ def test_aggregate_gst_fallback_requires_a_complete_tax_type():
 
 
 def test_missing_line_gst_rate_is_not_reported_as_a_po_rate_pass():
-    invoice = Invoice(po_number="PO-2026-001", line_items=[
+    invoice = Invoice(po_number="PO-2026-001", currency_code="INR", currency_status="resolved", line_items=[
         {"item_code": "ITM-101", "quantity": 100, "unit_price": 640, "taxable_value": 64000}
     ])
     with db.connect() as conn:

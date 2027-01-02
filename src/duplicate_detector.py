@@ -1,7 +1,7 @@
 """Exact duplicates are blocked when conclusive; potential duplicates are reviewed."""
 from database.db import policy as load_policy, rows
 from src import normalise
-from src.config import CONSUMING, LABELS, REJECTED
+from src.config import CONSUMING, LABELS, REJECTED, SUPPORTED_CURRENCIES
 from src.models import Check, Invoice
 
 STAGE = "Duplicate detection"
@@ -40,8 +40,13 @@ def check(conn, invoice: Invoice, vendor: dict | None, file_hash: str, total=Non
                 and (not year or not r["financial_year"] or r["financial_year"] == year)]
         accepted = next((r for r in same if r["status"] in CONSUMING), None)
         if accepted:
-            amounts = "the same amount" if total is not None and accepted["total_amount"] is not None \
-                and abs(accepted["total_amount"] - total) <= policy.rounding_tolerance else "a different amount"
+            if invoice.currency_status != "resolved" or invoice.currency not in SUPPORTED_CURRENCIES:
+                amounts = "an unverified amount because the currency is unknown or unsupported"
+            elif accepted["currency_status"] != "resolved" or accepted["currency_code"] != invoice.currency:
+                amounts = f"a different or unverified currency ({accepted['currency_code']} vs {invoice.currency})"
+            else:
+                amounts = "the same amount" if total is not None and accepted["total_amount"] is not None \
+                    and abs(accepted["total_amount"] - total) <= policy.rounding_tolerance else "a different amount"
             checks.append(Check(STAGE, "Invoice number", "reject",
                                 f"Same vendor and invoice number as {_ref(accepted)}, with {amounts}. "
                                 "Identified by the invoice's own identity, not its file name.",
@@ -62,7 +67,10 @@ def check(conn, invoice: Invoice, vendor: dict | None, file_hash: str, total=Non
     day = normalise.to_date(invoice.invoice_date)
     lookalike_key = normalise.confusable_key(invoice.invoice_number)
     for r in previous:
-        if r["status"] == REJECTED or total is None or r["total_amount"] is None:
+        if r["status"] == REJECTED or invoice.currency_status != "resolved" \
+                or invoice.currency not in SUPPORTED_CURRENCIES or r["currency_status"] != "resolved" \
+                or r["currency_code"] != invoice.currency \
+                or total is None or r["total_amount"] is None:
             continue
         if abs(r["total_amount"] - total) > total * policy.duplicate_amount_window:
             continue
